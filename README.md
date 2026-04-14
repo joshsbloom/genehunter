@@ -88,6 +88,18 @@ Implementation: the R package uses C extensions (`.Call()` interface) for the HM
 
 Both packages read and write LINKAGE-format locus and pedigree files and provide Kosambi/Haldane map function conversions.
 
+### Format converters (modern -> LINKAGE)
+
+GeneHunter only reads the 1996 LINKAGE format.  Both packages include converters that produce LINKAGE locus + pedigree files from common modern formats, allowing you to run GeneHunter on contemporary sequencing or genotyping data without external tools:
+
+| Function | Description |
+|---|---|
+| `plink_bed_to_linkage()` | PLINK BED/BIM/FAM -> LINKAGE (reads 2-bit BED directly) |
+| `plink_ped_to_linkage()` | PLINK PED/MAP (text) -> LINKAGE, with per-marker A/C/G/T -> 1/2 recoding |
+| `vcf_to_linkage()` | VCF (or VCF.gz) -> LINKAGE.  Requires external pedigree info (FAM file or dict) since VCF lacks family structure. |
+
+Allele frequencies are computed from the data; inter-marker distances use the genetic map column when present, falling back to `mb_to_cm * physical_distance`.
+
 ## Installing the wrappers
 
 **R:**

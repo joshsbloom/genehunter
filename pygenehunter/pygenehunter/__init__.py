@@ -40,5 +40,10 @@ from .sibpair import (
 from .hmm import gh_hmm, gh_ibd_states, gh_decode_iv, gh_genotype_probs, HmmResult
 from .haploid_hmm import gh_haploid_hmm, gh_simulate_cross, HaploidHmmResult
 from .plotting import plot_scan, plot_hmm, plot_haploid_hmm
+from .converters import (
+    plink_bed_to_linkage,
+    plink_ped_to_linkage,
+    vcf_to_linkage,
+)
 
 __version__ = "0.1.0"

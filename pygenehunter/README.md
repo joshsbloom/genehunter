@@ -68,6 +68,18 @@ These are implemented in pure Python + NumPy and do not require the `gh` binary.
 | `read_pedigree_file()` / `write_pedigree_file()` | LINKAGE pedigree file I/O |
 | `cm_to_theta()` / `theta_to_cm()` | Map function conversions (Kosambi or Haldane) |
 
+### Format converters (modern -> LINKAGE)
+
+GeneHunter only reads the 1996 LINKAGE format. These converters produce LINKAGE locus + pedigree files from common modern formats:
+
+| Function | Description |
+|---|---|
+| `plink_bed_to_linkage()` | PLINK BED/BIM/FAM -> LINKAGE (reads 2-bit BED directly) |
+| `plink_ped_to_linkage()` | PLINK PED/MAP (text) -> LINKAGE, with per-marker A/C/G/T -> 1/2 recoding |
+| `vcf_to_linkage()` | VCF (or VCF.gz) -> LINKAGE. Requires a FAM file or pedigree dict (VCF lacks family structure). |
+
+All converters compute allele frequencies from the data and derive inter-marker distances from genetic map (cM) columns when present, falling back to `mb_to_cm * physical_distance` otherwise. No external dependencies beyond numpy.
+
 ### Plotting (requires matplotlib)
 
 ```bash
