@@ -1,0 +1,33 @@
+Package: rgenehunter
+Title: R Interface to the GeneHunter Linkage Analysis Software
+Version: 0.1.0
+Authors@R: c(
+    person("Jonathan", "Bloom", role = c("cre", "aut"),
+           email = "joshsbloom@gmail.com",
+           comment = "R package wrapper"),
+    person("Leonid", "Kruglyak", role = "aut",
+           comment = "Original GeneHunter software"),
+    person("Mark", "Daly", role = "aut",
+           comment = "Original GeneHunter software"),
+    person("Mary Pat", "Reeve-Daly", role = "aut",
+           comment = "Original GeneHunter software"),
+    person("Eric", "Lander", role = "aut",
+           comment = "Original GeneHunter software"))
+Description: Provides an R interface to GeneHunter (Kruglyak et al., 1996),
+    a program for multipoint linkage analysis, non-parametric linkage (NPL)
+    analysis, LOD score computation, information-content mapping, haplotype
+    reconstruction, transmission disequilibrium testing (TDT), sib-pair
+    analysis, and variance-components QTL mapping. This package wraps the
+    GeneHunter command-line tool, translating between R data structures and
+    GeneHunter's LINKAGE-format input/output.
+License: GPL (>= 2)
+URL: https://www.broadinstitute.org/scientific-community/software/genehunter
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 3.5.0)
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+SystemRequirements: GeneHunter (>= 2.1) command-line executable 'gh'

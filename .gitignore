@@ -1,0 +1,31 @@
+# Compiled objects
+*.o
+*.so
+*.dylib
+
+# GeneHunter binary
+cgenehunter/GH-V2.1_r2/gh
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# R
+*.Rcheck/
+
+# Editor / OS
+.DS_Store
+*~
+.Rhistory
+
+# Test outputs
+*.pdf
+test/haplo.dump
+test/quit
+test/vectors.out
+
+# Claude
+.claude/

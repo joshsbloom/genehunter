@@ -1,0 +1,236 @@
+                  Welcome to GENEHUNTER 2
+
+* What is GENEHUNTER 2
+
+GENEHUNTER 2 is an extension of the GENEHUNTER software that provides
+the researcher with a much wider range of analyses for performing
+linkage and disequilibrium analyses.  The backbone of the system is
+the same as GENEHUNTER - the very rapid extraction of complete
+multipoint inheritance information from pedigrees of moderate size.
+This information is then used in exact computation of multipoint LOD
+scores, non-parametric linkage statistics, and now in a wide range of
+sibpair analyses (as in MAPMAKER/SIBS) and a new variance components
+analysis.  In addition, several TDT analyses are also available for
+searching for association/disequlibrium in addition to linkage. As
+before, quick calculations involving dozens of markers, even in
+pedigrees with inbreeding and marriage loops, is possible with
+GENEHUNTER 2.  Additionally, the multipoint inheritance information
+allows the reconstruction of maximum-likelihood haplotypes for all
+individuals in the pedigree and information content mapping which
+measures the fraction of the total inheritance information extracted
+from the marker data.  All of these calculations are performed the same
+user-friendly environment as in GENEHUNTER.
+
+
+NB: This release (November 2, 1998) is the first Beta release of
+    GENEHUNTER 2.  As such, some features are not yet completed and
+    others (such as the new 'variance components' and TDT functionality) 
+    will possibly be extended in the near future.  It's been expressed
+    that having the MAPMAKER/SIBS and TDT functionality in GENEHUNTER 
+    is sufficiently important that I am releasing this before 
+    everything that will eventually be in GENEHUNTER 2 is completed
+    and fully tested.  Thanks for your patience while we continue to
+    develop the software.  If there are features that you would like to 
+    see in upcoming versions - don't hesitate to write us or use the
+    interactive web pages we're setting up (see 'SOFTWARE REGISTRATION'
+    and 'Reporting Bugs or Errors' below).
+
+
+* How to Obtain GENEHUNTER 2
+
+
+The first step is to obtain the file gh2.tar.gz from our network site
+genome.wi.mit.edu in the distribution/software/gh2 subdirectory.
+This can be done via ftp or any number of network tools.  Login with
+the username anonymous and then enter your e-mail address as a password.
+
+======================================================================
+Registered users (see details at bottom) will receive notification of
+any new versions.
+======================================================================
+
+* How to Install GENEHUNTER 2
+
+To extract the GENEHUNTER 2 files from this file, create a subdirectory 
+for the program, move the gh2.tar.Z file into it, and enter the commands:
+
+     gunzip gh2.tar.gz
+     tar xvpf gh2.tar
+
+The directory will now be filled with the following files:
+
+gh.sun         - the GENEHUNTER 2 executable for Sun Sparcstations
+gh.linux       - the GENEHUNTER 2 executable for Linux X86 machines
+gh.help        - on-line help file - do not edit!
+gh.ps          - PostScript version of on-line help for printing
+Makefile       - Unix Makefile for compilation on other systems
+linkloci.dat   - sample marker data file
+linkped.pre    - sample pedigree data file
+
+along with the subdirectories src and ansilib which contain the source code
+for the program.  If the extraction is successful, you can now delete the
+gh2.tar archive.
+
+
+* Compiling GENEHUNTER 2
+
+If you are planning to run GENEHUNTER 2 on a Sun Sparcstation running
+SUNOS or a DEC Alpha running OSF, you can use the precompiled
+executables "gh.sun" or "gh.alf".  If you have another type of
+Unix machine, you must compile the code yourself to create an
+appropriate executable version.  One or two simple changes must be
+made to the Makefile:
+
+1) line 5 (SYS= -D_SYS_SUNOS) must be replaced with one of the following:
+
+	SYS= -D_SYS_SUNOS   - for compilation on SUN machines
+	SYS= -D_SYS_OSF     - for compilation on DEC/Alpha machines
+	SYS= -D_SYS_ULTRIX  - for compilation on Ultrix systems
+	SYS= -D_SYS_HPUX    - for compilation on HP workstations
+	SYS= -D_SYS_AIX     - for compilation on IBM/AIX RISC systems
+	SYS= -D_SYS_SOLARIS - for compilation on Solaris machines
+
+   (If your system is not listed among those above, you can probably use one
+    of the above definitions anyway - for example -D_SYS_OSF adheres to the
+    ANSI standard and can be used with almost any ANSI compiler)
+
+2) line 12 in Makefile (CC = gcc) determines the C-compiler to be called
+   and should be replaced if another C-compiler is used on your system
+   (for example, CC = cc)
+
+After the Makefile is edited for your system, the Unix command "make"
+should automatically create the executable "gh" appropriate for
+your system.  If compilation is unsuccessful, contact your system
+administrator for assistance first as he or she will be familiar with
+bringing code to your particular system.  If further assistance is
+required, feel free to contact us for help.
+
+
+* Getting Ready to Run
+
+It will often be useful to store your data in a separate subdirectory
+from the GENEHUNTER 2 program (for various reasons such as diskspace or
+to make the program available to multiple users).  In such cases, it
+can be helpful to include the directory containing the GENEHUNTER 2
+program in your Unix path. In addition, to use the on-line help
+facility, you will need to inform the program where to find the help
+and related documents.  For instance, if the subdirectory you created
+for the programs is named /home/GH, you will want to change your
+.cshrc file as follows:
+
+1. change the line which reads something like:
+
+     set path=(. /bin /usr/local /usr/bin /etc) 
+
+   to include /home/GH
+
+     set path=(. /bin /usr/local /usr/bin /etc /home/GH)
+
+2. add the following line to the end of the file
+
+     setenv GH_DIR /home/GH
+
+Now GENEHUNTER 2 can be called from anywhere on your system by simply
+typing the executable name (gh or gh.sun).
+
+(If you wish to hardwire the GH_DIR into the code, replace the body
+of get_code_directory in ansilib/syscode.c with the line:
+nstrcpy(buf,<your GH directory>,PATH_LENGTH); return(TRUE);
+and recompile.)
+
+* Using GENEHUNTER 2
+
+To run the program just type the name of the executable and
+the shell will start up.  To get a quick start in running the commands
+enter 'help basic' at the prompt.
+
+* How to cite or get more information on GENEHUNTER 2
+
+L. Kruglyak, M.J. Daly, M.P. Reeve-Daly, and E.S. Lander. "Parametric and
+Nonparametric Linkage Analysis: A Unified Multipoint Approach". 
+American Journal of Human Genetics 58:1347-1363 (June 1996).
+
+L. Kruglyak and E.S. Lander. "Faster Multipoint Linkage Analysis
+Using Fourier Transforms". Journal of Computational Biology 5:1-7 (1998).
+
+
+* Reporting Bugs or Errors:
+
+Please contact us with any bugs or difficulties you may discover while
+running this program and we will do our best to help you out.  If you are
+having difficulty installing or obtaining the program, ask your resident
+system manager for help as he or she will be more familiar with the
+commands appropriate for your system.  We will soon have web pages 
+available for questions and bug reports at:
+
+http://www-genome.wi.mit.edu/cgi-bin/humgen/gh2.cgi
+
+For now, e-mail is the best way to contact us regarding questions or
+problems with the program itself:
+
+     mjdaly@genome.wi.mit.edu
+     leonid@genome.wi.mit.edu
+
+
+* License Agreement
+
+Copyright (c) 1995
+        Whitehead Institute for Biomedical Research. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1.      Redistributions must reproduce the above copyright notice, this
+list of conditions and the following disclaimer in the  documentation
+and/or other materials provided with the distribution.  Redistributions of
+source code must also reproduce this information in the source code itself.
+
+2.      If the program is modified, redistributions must include a notice
+(in the same places as above) indicating that the redistributed program is
+not identical to the version distributed by Whitehead Institute.
+
+3.      All advertising materials mentioning features or use of this
+software  must display the following acknowledgement:
+        This product includes software developed by the
+        Whitehead Institute for Biomedical Research.
+
+4.      The name of the Whitehead Institute may not be used to endorse or
+promote products derived from this software  without specific prior written
+permission.
+
+We request that users of this software inform us by registering at
+http://www-genome.wi.mit.edu/cgi-bin/humgen/register.cgi
+
+We also request that use of this software be cited in publications as:
+L. Kruglyak, M.J. Daly, M.P. Reeve-Daly, and E.S. Lander. "Parametric
+and Nonparametric Linkage Analysis: A Unified Multipoint Approach".
+American Journal of Human Genetics 58:1347-1363 (June 1996).  For
+versions 1.2 and above, please also cite: L. Kruglyak and
+E.S. Lander. "Faster Multipoint Linkage Analysis Using Fourier
+Transforms".  Journal of Computational Biology 5:1-7 (1998).
+
+THIS SOFTWARE IS PROVIDED BY THE WHITEHEAD INSTITUTE ``AS IS'' AND  ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE  IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE  ARE
+DISCLAIMED. IN NO EVENT SHALL THE WHITEHEAD INSTITUTE BE LIABLE  FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL  DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS  OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)  HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+
+-------------------------------------------------------------------------
+
+SOFTWARE REGISTRATION
+
+Please take a moment to register yourself as a Genehunter 2 user by
+filling out the brief information sheet at:
+
+http://www-genome.wi.mit.edu/cgi-bin/humgen/register.cgi
+
+Registration places you on the Genehunter mailing list where future
+upgrades will be announced.
+
+Thanks and happy hunting!

@@ -1,0 +1,1534 @@
+%!PS-Adobe-3.0
+%%Creator: MAPMAKER
+%%LanguageLevel: 1
+%%PageOrder: Special
+%%BeginProlog
+%%BeginResource: procset Map_Painter_prolog
+/Map_Painter_prolog 100 dict def
+Map_Painter_prolog begin
+/CF {dup 0 eq
+       {pop /Times-Bold}
+       {1 eq {/Times-Roman} {/Times-Italic} ifelse}
+     ifelse} def
+/F {setfont} def
+/FF {findfont} def
+/GM {restore} def
+/GR {grestore} def
+/GS {gsave} def
+/LC {currentpoint pop dup /l exch def add /r exch def
+     counttomark 3 idiv {
+       currentpoint pop r ge {l currentpoint exch pop LLD sub moveto} if
+       LD
+     } repeat pop} def
+/LD {/f exch def /n exch def /p exch def
+     p length 0 ne {
+       /Times-Roman findfont LFS 1 sub scalefont setfont p show
+       2.5 0 rmoveto
+     } if
+     f CF findfont LFS scalefont setfont
+     n show 6 0 rmoveto} def
+/LM {save} def
+/LW {setlinewidth} def
+/S {show} def
+/SF {scalefont} def
+/SR {dup stringwidth pop neg 0 rmoveto show} def
+/TR {translate} def
+/XY {moveto} def
+/US {stringwidth pop 0 rlineto stroke} def
+end
+%%EndResource
+%%EndProlog
+/LFS 8 def /LLD 7.5 def
+%%BeginSetup
+Map_Painter_prolog begin
+gsave
+%%EndSetup
+%%Page: ? 1
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(1\) DATA PREPARATION COMMANDS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(1\) DATA PREPARATION COMMANDS)US GR
+GS 80 732 moveto /Courier FF 10 SF F ()S GR
+GS 80 692 moveto /Courier-Bold FF 10 SF F (LOAD MARKERS Command)S GR
+GS .5 LW 80 691 moveto /Courier-Bold FF 10 SF F (LOAD MARKERS Command)US GR
+GS 80 672 moveto /Courier FF 10 SF F (Summary:     Load marker-locus data)S GR
+GS 80 662 moveto /Courier FF 10 SF F (Argument:    <file name>)S GR
+GS 80 642 moveto /Courier FF 10 SF F (This command reads in the marker-locus data \(allele frequencies for)S GR
+GS 80 632 moveto /Courier FF 10 SF F (each genetic marker, frequency and penetrance information for the)S GR
+GS 80 622 moveto /Courier FF 10 SF F (disease\).  The format of this file must be identical to the Linkage)S GR
+GS 80 612 moveto /Courier FF 10 SF F (parameter file \(output from the PREPLINK program\).  See the file)S GR
+GS 80 602 moveto /Courier FF 10 SF F (linkloci.dat as an example of this file format or consult Linkage)S GR
+GS 80 592 moveto /Courier FF 10 SF F (documentation for further help.)S GR
+GS 80 582 moveto /Courier FF 10 SF F ()S GR
+GS 80 572 moveto /Courier FF 10 SF F (After 3 header lines \(only the number of loci on line 1 and the)S GR
+GS 80 562 moveto /Courier FF 10 SF F (marker order specified on line 3 are relevant and need to be changed\),)S GR
+GS 80 552 moveto /Courier FF 10 SF F (this file must begin with one \(and only one\) affectation locus )S GR
+GS 80 542 moveto /Courier FF 10 SF F (describing the disease allele frequencies and penetrances.  Following)S GR
+GS 80 532 moveto /Courier FF 10 SF F (this should be entered the information for each marker as in the)S GR
+GS 80 522 moveto /Courier FF 10 SF F (following example:)S GR
+GS 80 512 moveto /Courier FF 10 SF F ()S GR
+GS 80 502 moveto /Courier FF 10 SF F (3  6  #  D1S1234)S GR
+GS 80 492 moveto /Courier FF 10 SF F (.20 .15 .15 .40 .05 .05)S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (The 3 on the first line is obligatory, followed by the number of)S GR
+GS 80 462 moveto /Courier FF 10 SF F (alleles for the marker.  If desired a '#' followed by the name of the)S GR
+GS 80 452 moveto /Courier FF 10 SF F (marker may be entered and this name will then appear on the Postscript)S GR
+GS 80 442 moveto /Courier FF 10 SF F (output of the 'total' command and can be used to enter marker orders)S GR
+GS 80 432 moveto /Courier FF 10 SF F (using the 'use' command.  The second line for each marker simply)S GR
+GS 80 422 moveto /Courier FF 10 SF F (contains the allele frequencies for alleles 1 through 6 in this case.)S GR
+GS 80 412 moveto /Courier FF 10 SF F (Map distances \(interlocus distances in the marker order specified on)S GR
+GS 80 402 moveto /Courier FF 10 SF F (line 3\) may be entered on the second to last line in this file format.)S GR
+GS 80 392 moveto /Courier FF 10 SF F ()S GR
+GS 80 382 moveto /Courier FF 10 SF F (The 'load markers' command should occur at the beginning of every)S GR
+GS 80 372 moveto /Courier FF 10 SF F (session as the information loaded here is required by every subsequent)S GR
+GS 80 362 moveto /Courier FF 10 SF F (step in the analysis process.)S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (See 'help variance components' for information on how phenotype and)S GR
+GS 80 332 moveto /Courier FF 10 SF F (covariate data should be specified in this file.)S GR
+GS 80 292 moveto /Courier-Bold FF 10 SF F (USE Command)S GR
+GS .5 LW 80 291 moveto /Courier-Bold FF 10 SF F (USE Command)US GR
+GS 80 272 moveto /Courier FF 10 SF F (Summary:     Select the current map for analysis)S GR
+GS 80 262 moveto /Courier FF 10 SF F (Argument:    <genetic map>)S GR
+GS 80 252 moveto /Courier FF 10 SF F (Default:     displays the current map selected)S GR
+GS 80 232 moveto /Courier FF 10 SF F (The 'use' command is used to select the current map that the 'scan')S GR
+GS 80 222 moveto /Courier FF 10 SF F (command will operate on.  It is called in the following manner:)S GR
+GS 80 212 moveto /Courier FF 10 SF F ()S GR
+GS 80 202 moveto /Courier FF 10 SF F (    use <marker> <distance> <marker> <distance> <marker> ...)S GR
+GS 80 192 moveto /Courier FF 10 SF F ()S GR
+GS 80 182 moveto /Courier FF 10 SF F (Markers may be specified numerically \(1 being the first listed)S GR
+GS 80 172 moveto /Courier FF 10 SF F (in the marker locus file - the affectation locus does not count in)S GR
+GS 80 162 moveto /Courier FF 10 SF F (this numbering scheme as it does in the Linkage parameter file\))S GR
+GS 80 152 moveto /Courier FF 10 SF F (or by the names specified in the comment area for each marker.)S GR
+GS 80 142 moveto /Courier FF 10 SF F (If a map is specified in the Linkage parameter file, it will be)S GR
+GS 80 132 moveto /Courier FF 10 SF F (entered automatically during the "load markers" step.  Enter "use")S GR
+GS 80 122 moveto /Courier FF 10 SF F (without arguments to see what current linkage map has been entered.)S GR
+GS 80 112 moveto /Courier FF 10 SF F (IF THERE IS NO LINKAGE MAP IN THE LINKAGE PARAMETER FILE, ONE MUST)S GR
+GS 80 102 moveto /Courier FF 10 SF F (BE ENTERED USING THE "USE" COMMAND BEFORE ANY ANALYSIS CAN TAKE PLACE.)S GR
+GS 80 92 moveto /Courier FF 10 SF F ()S GR
+GS 80 82 moveto /Courier FF 10 SF F (Distances may be specified as either recombination-fractions or)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Loading Data Commands:                    Page 1
+)S GR
+GM showpage
+%%Page: ? 2
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (centiMorgans, with the necessary assumption that if EVERY distance is)S GR
+GS 80 732 moveto /Courier FF 10 SF F (less than 0.5, they are all assumed to be recombination-fractions, )S GR
+GS 80 722 moveto /Courier FF 10 SF F (otherwise \(if ANY distance is greater than 0.5\) they are interpreted)S GR
+GS 80 712 moveto /Courier FF 10 SF F (as centiMorgan distances.)S GR
+GS 80 702 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Loading Data Commands:                    Page 2
+)S GR
+GM showpage
+%%Page: ? 3
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(2\) GENEHUNTER MAPPING COMMANDS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(2\) GENEHUNTER MAPPING COMMANDS)US GR
+GS 80 722 moveto /Courier FF 10 SF F (    )S GR
+GS 80 682 moveto /Courier-Bold FF 10 SF F (SCAN PEDIGREES Command)S GR
+GS .5 LW 80 681 moveto /Courier-Bold FF 10 SF F (SCAN PEDIGREES Command)US GR
+GS 80 662 moveto /Courier FF 10 SF F (Summary:     Analyze pedigree data)S GR
+GS 80 652 moveto /Courier FF 10 SF F (Argument:    <file name>)S GR
+GS 80 632 moveto /Courier FF 10 SF F (The main analysis command in GENEHUNTER is the "scan" command.)S GR
+GS 80 622 moveto /Courier FF 10 SF F (For each pedigree found in the file indicated, the "scan" command)S GR
+GS 80 612 moveto /Courier FF 10 SF F (will compute LOD scores and NPL sharing statistics at many positions)S GR
+GS 80 602 moveto /Courier FF 10 SF F (in the genetic map \(entered in the locus parameter file or via the)S GR
+GS 80 592 moveto /Courier FF 10 SF F ("use" command\).  In addition, if the "count recs" option is turned on,)S GR
+GS 80 582 moveto /Courier FF 10 SF F (observed recombinations will be displayed for each map interval)S GR
+GS 80 572 moveto /Courier FF 10 SF F (at the end of the scan for each pedigree.  This can be useful in )S GR
+GS 80 562 moveto /Courier FF 10 SF F (highlighting likely positions of errors in the data.)S GR
+GS 80 552 moveto /Courier FF 10 SF F ()S GR
+GS 80 542 moveto /Courier FF 10 SF F (The pedigree should be in the Linkage pedigree input format \(before)S GR
+GS 80 532 moveto /Courier FF 10 SF F (running MAKEPED or doing any preprocessing!\).  Each line of this file)S GR
+GS 80 522 moveto /Courier FF 10 SF F (must have the following structure:)S GR
+GS 80 512 moveto /Courier FF 10 SF F ()S GR
+GS 80 502 moveto /Courier FF 10 SF F (     3    12   8   9   1   2   1      1 2   8 3   0 0   4 6   1 3 ...  4.10 0.374)S GR
+GS 80 492 moveto /Courier FF 10 SF F (    \(a\)   \(b\) \(c\) \(d\) \(e\) \(f\) \(g\)     \(h ------------------------\)     \(i -------\))S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (    \(a\)  pedigree name)S GR
+GS 80 462 moveto /Courier FF 10 SF F (    \(b\)  individual ID #)S GR
+GS 80 452 moveto /Courier FF 10 SF F (    \(c\)  father's ID #)S GR
+GS 80 442 moveto /Courier FF 10 SF F (    \(d\)  mother's ID #)S GR
+GS 80 432 moveto /Courier FF 10 SF F (    \(e\)  sex \(1=MALE, 2=FEMALE\))S GR
+GS 80 422 moveto /Courier FF 10 SF F (    \(f\)  affectation status \(1=UNAFFECTED, 2=AFFECTED\))S GR
+GS 80 412 moveto /Courier FF 10 SF F (    \(g\)  liability class \(OPTIONAL\) - classes specified in marker data file)S GR
+GS 80 402 moveto /Courier FF 10 SF F (    \(h\)  marker genotypes)S GR
+GS 80 392 moveto /Courier FF 10 SF F (    \(i\)  phenotype/covariate data \(OPTIONAL\))S GR
+GS 80 382 moveto /Courier FF 10 SF F ()S GR
+GS 80 372 moveto /Courier FF 10 SF F (    A 0 in any of the disease phenotype or marker genotype positions)S GR
+GS 80 362 moveto /Courier FF 10 SF F (    \(as in the the genotypes for the third marker above\) indicates)S GR
+GS 80 352 moveto /Courier FF 10 SF F (    missing data. See the file linkped.pre as an example.)S GR
+GS 80 342 moveto /Courier FF 10 SF F ()S GR
+GS 80 332 moveto /Courier FF 10 SF F (    A - in the phenotype/covariate data indicates missing data - NB:)S GR
+GS 80 322 moveto /Courier FF 10 SF F (    0 is a real value that a phenotype may take on and DOES NOT represent)S GR
+GS 80 312 moveto /Courier FF 10 SF F (    missing phenotype data)S GR
+GS 80 302 moveto /Courier FF 10 SF F ()S GR
+GS 80 292 moveto /Courier FF 10 SF F ()S GR
+GS 80 282 moveto /Courier FF 10 SF F (In this file format, you may enter as many pedigrees as you wish in a)S GR
+GS 80 272 moveto /Courier FF 10 SF F (single file.  If a pedigree is too large to be computed using a)S GR
+GS 80 262 moveto /Courier FF 10 SF F (reasonable amount of time and memory, some individuals that provide)S GR
+GS 80 252 moveto /Courier FF 10 SF F (less information will be discarded and warnings will be printed.)S GR
+GS 80 242 moveto /Courier FF 10 SF F (Unaffected individuals with no descendents in the pedigree may be)S GR
+GS 80 232 moveto /Courier FF 10 SF F (discarded with minimal loss of information and these will be the first)S GR
+GS 80 222 moveto /Courier FF 10 SF F (eliminated should the pedigree be too large.  See the "discard" option)S GR
+GS 80 212 moveto /Courier FF 10 SF F (if you wish to utilize this speed-up in general.)S GR
+GS 80 202 moveto /Courier FF 10 SF F ()S GR
+GS 80 192 moveto /Courier FF 10 SF F (The scan output of each pedigree consists of up to 5 columns of )S GR
+GS 80 182 moveto /Courier FF 10 SF F (information \(depending on the setting of 'analysis type'\) as follows:)S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F (    cM position in the scan)S GR
+GS 80 152 moveto /Courier FF 10 SF F (    LOD score \(computed using the disease model given in the parameter file\))S GR
+GS 80 142 moveto /Courier FF 10 SF F (    NPL statistic)S GR
+GS 80 132 moveto /Courier FF 10 SF F (    exact computed significance \(p-value\))S GR
+GS 80 122 moveto /Courier FF 10 SF F (    information content of the genotype data)S GR
+GS 80 112 moveto /Courier FF 10 SF F ()S GR
+GS 80 102 moveto /Courier FF 10 SF F (The "total stat" command may be run after a successful "scan" to)S GR
+GS 80 92 moveto /Courier FF 10 SF F (see the total scores for the entire data set.)S GR
+GS 80 82 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 3
+)S GR
+GM showpage
+%%Page: ? 4
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (*** IMPORTANT ***)S GR
+GS 80 732 moveto /Courier FF 10 SF F (Keep in mind when creating files that there must be a one-to-one)S GR
+GS 80 722 moveto /Courier FF 10 SF F (correspondence \(IN ORDER AND NUMBER\) between the markers described in)S GR
+GS 80 712 moveto /Courier FF 10 SF F (the marker data file and the markers that have genoptypes listed for)S GR
+GS 80 702 moveto /Courier FF 10 SF F (them in the pedigree file.)S GR
+GS 80 692 moveto /Courier FF 10 SF F ()S GR
+GS 80 652 moveto /Courier-Bold FF 10 SF F (TOTAL STAT Command)S GR
+GS .5 LW 80 651 moveto /Courier-Bold FF 10 SF F (TOTAL STAT Command)US GR
+GS 80 632 moveto /Courier FF 10 SF F (Summary:     Show total scores from a scan of multiple pedigrees)S GR
+GS 80 622 moveto /Courier FF 10 SF F (Arguments:   <'het'> <fixed-alpha>)S GR
+GS 80 602 moveto /Courier FF 10 SF F (The "total" command can only be used after a successful "scan")S GR
+GS 80 592 moveto /Courier FF 10 SF F (command of multiple pedigrees.  It will display the same 5 columns)S GR
+GS 80 582 moveto /Courier FF 10 SF F (of output as the "scan" command produced for each pedigree, only now)S GR
+GS 80 572 moveto /Courier FF 10 SF F (the columns will display the combined values of each statistic)S GR
+GS 80 562 moveto /Courier FF 10 SF F (\(sum of LODscores, combined NPL score, average information content, and)S GR
+GS 80 552 moveto /Courier FF 10 SF F (p-values of the raw NPL score total\). In addition to the screen display)S GR
+GS 80 542 moveto /Courier FF 10 SF F (of this information \(if the "postscript output" option is turned on\))S GR
+GS 80 532 moveto /Courier FF 10 SF F (postscript graphs of the total NPL statistic \(stored in npl_plot.ps\), )S GR
+GS 80 522 moveto /Courier FF 10 SF F (total LOD score \(lod_plot.ps\), and total information content )S GR
+GS 80 512 moveto /Courier FF 10 SF F (\(info_content.ps\) will be created.)S GR
+GS 80 502 moveto /Courier FF 10 SF F ()S GR
+GS 80 492 moveto /Courier FF 10 SF F (In addition two optional arguments may be entered. If the first argument)S GR
+GS 80 482 moveto /Courier FF 10 SF F (is the word "het" then LODscores under heterogeneity will also be)S GR
+GS 80 472 moveto /Courier FF 10 SF F (calculated alongside the regular LODscore sum.  If a second numeric)S GR
+GS 80 462 moveto /Courier FF 10 SF F (argument is provided after the word het, the LODscores under )S GR
+GS 80 452 moveto /Courier FF 10 SF F (heterogeneity will be calculated assuming a fixed alpha \(fraction of )S GR
+GS 80 442 moveto /Courier FF 10 SF F (pedigrees linked - a number between 0.0 and 1.0\).  If this second)S GR
+GS 80 432 moveto /Courier FF 10 SF F (argument is not provided, alpha will be allowed to vary until the)S GR
+GS 80 422 moveto /Courier FF 10 SF F (HLOD is maximized.)S GR
+GS 80 382 moveto /Courier-Bold FF 10 SF F (SINGLE POINT Command)S GR
+GS .5 LW 80 381 moveto /Courier-Bold FF 10 SF F (SINGLE POINT Command)US GR
+GS 80 362 moveto /Courier FF 10 SF F (Summary:     activate/deactive single-point analysis)S GR
+GS 80 352 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 342 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 322 moveto /Courier FF 10 SF F (Turning the 'single point' option on instructs subsequent 'scan')S GR
+GS 80 312 moveto /Courier FF 10 SF F (and 'total' commands to calculate and display single-point LOD)S GR
+GS 80 302 moveto /Courier FF 10 SF F (and NPL scores for each marker in the data set individually rather)S GR
+GS 80 292 moveto /Courier FF 10 SF F (than the usual multi-point analysis.  This command will ignore)S GR
+GS 80 282 moveto /Courier FF 10 SF F (the linkage map set with the 'use' command and will not produce)S GR
+GS 80 272 moveto /Courier FF 10 SF F (haplotype output or recombination counts for obvious reasons.)S GR
+GS 80 262 moveto /Courier FF 10 SF F ('Single point' is 'off' when GENEHUNTER is initiated.)S GR
+GS 80 252 moveto /Courier FF 10 SF F ()S GR
+GS 80 212 moveto /Courier-Bold FF 10 SF F (COUNT RECS Command)S GR
+GS .5 LW 80 211 moveto /Courier-Bold FF 10 SF F (COUNT RECS Command)US GR
+GS 80 192 moveto /Courier FF 10 SF F (Summary:     turn recombination counting on)S GR
+GS 80 182 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 172 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 152 moveto /Courier FF 10 SF F (Turning this option on activates the recombination-counting mechanism)S GR
+GS 80 142 moveto /Courier FF 10 SF F (in the "scan" command.  After each pedigree is scanned, the observed)S GR
+GS 80 132 moveto /Courier FF 10 SF F (recombinations \(and resulting distances\) are shown for each map interval)S GR
+GS 80 122 moveto /Courier FF 10 SF F (alongside the actual distance of the interval.  When there are significantly)S GR
+GS 80 112 moveto /Courier FF 10 SF F (more recombinants than expected in an interval or set of intervals, this can)S GR
+GS 80 102 moveto /Courier FF 10 SF F (often indicate an error or errors in the genotype data.)S GR
+GS 80 92 moveto /Courier FF 10 SF F ()S GR
+GS 80 82 moveto /Courier FF 10 SF F (At the end of the scan of multiple pedigrees, the overall count of)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 4
+)S GR
+GM showpage
+%%Page: ? 5
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (recombinants in each interval is displayed along with the expected value)S GR
+GS 80 732 moveto /Courier FF 10 SF F (for the entire data set.  Recombination counts significantly higher than)S GR
+GS 80 722 moveto /Courier FF 10 SF F (expected here can be an indication of a marker that is error-prone over)S GR
+GS 80 712 moveto /Courier FF 10 SF F (multiple pedigrees or of an error in the entered genetic map \(either in)S GR
+GS 80 702 moveto /Courier FF 10 SF F (order or distance\).)S GR
+GS 80 692 moveto /Courier FF 10 SF F ()S GR
+GS 80 682 moveto /Courier FF 10 SF F ('Count recs' is ON when GENEHUNTER is started.)S GR
+GS 80 672 moveto /Courier FF 10 SF F ()S GR
+GS 80 632 moveto /Courier-Bold FF 10 SF F (HAPLOTYPE Command)S GR
+GS .5 LW 80 631 moveto /Courier-Bold FF 10 SF F (HAPLOTYPE Command)US GR
+GS 80 612 moveto /Courier FF 10 SF F (Summary:     determine likely haplotypes for individuals)S GR
+GS 80 602 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 592 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 572 moveto /Courier FF 10 SF F (When the 'haplotype' option is turned on, the 'scan' command will)S GR
+GS 80 562 moveto /Courier FF 10 SF F (report the most likely inferences made regarding the haplotypes of)S GR
+GS 80 552 moveto /Courier FF 10 SF F (the individuals in each pedigree.  The haplotypes for founders will be)S GR
+GS 80 542 moveto /Courier FF 10 SF F (displayed on the screen and the haplotypes for all individuals )S GR
+GS 80 532 moveto /Courier FF 10 SF F (analyzed will be stored in a file called haplo.dump.  In addition,)S GR
+GS 80 522 moveto /Courier FF 10 SF F (if the 'postscript output' option is 'on', the entire pedigree \(with)S GR
+GS 80 512 moveto /Courier FF 10 SF F (haplotypes and recombinations indicated\) will be drawn in a postscript )S GR
+GS 80 502 moveto /Courier FF 10 SF F (file suitable for printing and displaying. )S GR
+GS 80 492 moveto /Courier FF 10 SF F ()S GR
+GS 80 482 moveto /Courier FF 10 SF F (The haplotypes displayed represent the maximum-likelihood set of )S GR
+GS 80 472 moveto /Courier FF 10 SF F (inheritance vectors that explain the data.  After all markers have)S GR
+GS 80 462 moveto /Courier FF 10 SF F (been scanned in a pedigree the most likely path through all of the)S GR
+GS 80 452 moveto /Courier FF 10 SF F (markers is recreated - thus yielding the most likely pattern of )S GR
+GS 80 442 moveto /Courier FF 10 SF F (inheritance at each marker and likely positions of recombinants.)S GR
+GS 80 432 moveto /Courier FF 10 SF F (Among nearby markers that show no recombination, these haplotypes are)S GR
+GS 80 422 moveto /Courier FF 10 SF F (usually unambiguous, but in cases where recombinants are present)S GR
+GS 80 412 moveto /Courier FF 10 SF F (\(especially in small sibships of 2 or 3 individuals\), the haplotypes)S GR
+GS 80 402 moveto /Courier FF 10 SF F (may be imperfect and simply represent the most likely choice out of)S GR
+GS 80 392 moveto /Courier FF 10 SF F (several valid choices.  For example, the most likely position of )S GR
+GS 80 382 moveto /Courier FF 10 SF F (recombinants is shown in the PostScript output but other placements)S GR
+GS 80 372 moveto /Courier FF 10 SF F (may be possible but simply less likely due to considerations of map )S GR
+GS 80 362 moveto /Courier FF 10 SF F (interval size and allele frequency at certain markers.  )S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (Haplotypes can be invaluable tools both analytically \(in searching for)S GR
+GS 80 332 moveto /Courier FF 10 SF F (shared genomic regions of distantly related affected individuals and)S GR
+GS 80 322 moveto /Courier FF 10 SF F (indicating linkage disequilibrium between markers\) and practically)S GR
+GS 80 312 moveto /Courier FF 10 SF F (\(in searching for errors in genotyping which usually manifest themselves)S GR
+GS 80 302 moveto /Courier FF 10 SF F (as excessive obligate recombination in an individual or pedigree\).)S GR
+GS 80 292 moveto /Courier FF 10 SF F (In cases where two original parents are both untyped for all loci,)S GR
+GS 80 282 moveto /Courier FF 10 SF F (haplotypes will be displayed for them as usual but it must be noted)S GR
+GS 80 272 moveto /Courier FF 10 SF F (that the assignments could be reversed \(i.e., the two haplotypes assigned)S GR
+GS 80 262 moveto /Courier FF 10 SF F (to the original father could actually belong to the original mother and )S GR
+GS 80 252 moveto /Courier FF 10 SF F (vice-versa\). )S GR
+GS 80 242 moveto /Courier FF 10 SF F ()S GR
+GS 80 232 moveto /Courier FF 10 SF F (N.B. - at this time the drawing code is not yet complete and while)S GR
+GS 80 222 moveto /Courier FF 10 SF F (nearly complete, certain pedigree structures \(such as those )S GR
+GS 80 212 moveto /Courier FF 10 SF F (containing marriage loops, inbreeding loops, or individuals with )S GR
+GS 80 202 moveto /Courier FF 10 SF F (many spouses\) may not always be drawn properly.  Refer to the results)S GR
+GS 80 192 moveto /Courier FF 10 SF F (in the haplo.dump file if it appears the pedigree has not been drawn)S GR
+GS 80 182 moveto /Courier FF 10 SF F (properly.)S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F ('Haplotype' is ON when GENEHUNTER is started.)S GR
+GS 80 152 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 5
+)S GR
+GM showpage
+%%Page: ? 6
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (DISCARD Command)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (DISCARD Command)US GR
+GS 80 722 moveto /Courier FF 10 SF F (Summary:     eliminate less informative individuals)S GR
+GS 80 712 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 702 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 682 moveto /Courier FF 10 SF F (As noted in the "scan" command, some larger pedigrees can be quite)S GR
+GS 80 672 moveto /Courier FF 10 SF F (time consuming to analyze.  To speed this up, some less informative)S GR
+GS 80 662 moveto /Courier FF 10 SF F (individuals can be discarded without significant loss of information.)S GR
+GS 80 652 moveto /Courier FF 10 SF F (When the "discard" option is turned on, unaffected individuals that)S GR
+GS 80 642 moveto /Courier FF 10 SF F (have no descendents in the pedigree and have informative parents \(i.e,)S GR
+GS 80 632 moveto /Courier FF 10 SF F (genotyped\) are discarded from analysis.  This will alter results)S GR
+GS 80 622 moveto /Courier FF 10 SF F (somewhat \(LOD scores more than NPL statistics since the unaffected)S GR
+GS 80 612 moveto /Courier FF 10 SF F (individuals are not considered in NPL statistics which measure the )S GR
+GS 80 602 moveto /Courier FF 10 SF F (degree of sharing among affected individuals\) and should only be used)S GR
+GS 80 592 moveto /Courier FF 10 SF F (if you are interested in obtaining a fast approximation of the results )S GR
+GS 80 582 moveto /Courier FF 10 SF F (or if your pedigrees are extremely large and cannot be fully analyzed)S GR
+GS 80 572 moveto /Courier FF 10 SF F (by GENEHUNTER.)S GR
+GS 80 562 moveto /Courier FF 10 SF F ()S GR
+GS 80 522 moveto /Courier-Bold FF 10 SF F (MAX BITS Command \(abbreviation 'mb'\))S GR
+GS .5 LW 80 521 moveto /Courier-Bold FF 10 SF F (MAX BITS Command \(abbreviation 'mb'\))US GR
+GS 80 502 moveto /Courier FF 10 SF F (Summary:     determine how large a pedigree may be analyzed)S GR
+GS 80 492 moveto /Courier FF 10 SF F (Argument:    <number of bits>)S GR
+GS 80 482 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 462 moveto /Courier FF 10 SF F (Because of the time and memory requirements of the mapping algorithms)S GR
+GS 80 452 moveto /Courier FF 10 SF F (in GENEHUNTER, a maximum pedigree size must be set to keep the)S GR
+GS 80 442 moveto /Courier FF 10 SF F (computations within the ability of the computer it is running on.)S GR
+GS 80 432 moveto /Courier FF 10 SF F (The memory and time required are directly proportional to the )S GR
+GS 80 422 moveto /Courier FF 10 SF F (number of bits in the inheritance vector \(number of meioses being)S GR
+GS 80 412 moveto /Courier FF 10 SF F (examined\).  This number is 2N - F where F is the number of founders)S GR
+GS 80 402 moveto /Courier FF 10 SF F (in the pedigree and N is the number of non-founders.  For example, )S GR
+GS 80 392 moveto /Courier FF 10 SF F (a pedigree consisting of two parents and their 4 children would have)S GR
+GS 80 382 moveto /Courier FF 10 SF F (a size = 2N-F = 6.  Entirely uninformative individuals such as)S GR
+GS 80 372 moveto /Courier FF 10 SF F (individuals in the last generation of a pedigree that are ungenotyped)S GR
+GS 80 362 moveto /Courier FF 10 SF F (are not included in this figure as they will not be analyzed.)S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (On most workstations, setting the value to 15 or 16 will be a)S GR
+GS 80 332 moveto /Courier FF 10 SF F (reasonable limit.  If pedigrees exceed the size that may be computed)S GR
+GS 80 322 moveto /Courier FF 10 SF F (under the current 'max bits' setting, individuals may be dropped or)S GR
+GS 80 312 moveto /Courier FF 10 SF F (the pedigree may be skipped \(depending on the setting of 'skip large')S GR
+GS 80 302 moveto /Courier FF 10 SF F (- see below\).  The default setting of 'max bits' is 16.)S GR
+GS 80 292 moveto /Courier FF 10 SF F ()S GR
+GS 80 252 moveto /Courier-Bold FF 10 SF F (SKIP LARGE Command)S GR
+GS .5 LW 80 251 moveto /Courier-Bold FF 10 SF F (SKIP LARGE Command)US GR
+GS 80 232 moveto /Courier FF 10 SF F (Summary:     determine how large pedigrees are dealt with)S GR
+GS 80 222 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 212 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 192 moveto /Courier FF 10 SF F (Because of the memory and time limitations described in the 'max bits')S GR
+GS 80 182 moveto /Courier FF 10 SF F (section, certain pedigrees may not be able to be computed.  In this)S GR
+GS 80 172 moveto /Courier FF 10 SF F (instance a warning message is displayed and one of two things will)S GR
+GS 80 162 moveto /Courier FF 10 SF F (happen:)S GR
+GS 80 152 moveto /Courier FF 10 SF F ()S GR
+GS 80 142 moveto /Courier FF 10 SF F (    if 'skip large' is ON  - the pedigree will be skipped over )S GR
+GS 80 132 moveto /Courier FF 10 SF F (         entirely and the computation will continue with the next )S GR
+GS 80 122 moveto /Courier FF 10 SF F (         pedigree in the data set)S GR
+GS 80 112 moveto /Courier FF 10 SF F ()S GR
+GS 80 102 moveto /Courier FF 10 SF F (    if 'skip large' is OFF - pedigree individuals will be trimmed)S GR
+GS 80 92 moveto /Courier FF 10 SF F (         off until the pedigree is small enough to be analyzed within)S GR
+GS 80 82 moveto /Courier FF 10 SF F (         the current setting of 'max bits'.  This trimming is done)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 6
+)S GR
+GM showpage
+%%Page: ? 7
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (         such that the maximum amount of linkage information is)S GR
+GS 80 732 moveto /Courier FF 10 SF F (         retained - the first individuals to be eliminated will be)S GR
+GS 80 722 moveto /Courier FF 10 SF F (         unaffected individuals at the bottom of the pedigree as these)S GR
+GS 80 712 moveto /Courier FF 10 SF F (         individuals add very little to the NPL statistic \(which measures)S GR
+GS 80 702 moveto /Courier FF 10 SF F (         sharing among affected individuals\) and will affect the LOD)S GR
+GS 80 692 moveto /Courier FF 10 SF F (         score somewhat depending on the proposed penetrance of the )S GR
+GS 80 682 moveto /Courier FF 10 SF F (         disease allele.)S GR
+GS 80 672 moveto /Courier FF 10 SF F ()S GR
+GS 80 662 moveto /Courier FF 10 SF F (In either case, it is recommended that for very large pedigrees \(where)S GR
+GS 80 652 moveto /Courier FF 10 SF F (a large number of individuals are not being analyzed\) you consider)S GR
+GS 80 642 moveto /Courier FF 10 SF F (dividing the pedigree into two or more reasonably sized pedigrees)S GR
+GS 80 632 moveto /Courier FF 10 SF F (that can be analyzed in full.)S GR
+GS 80 622 moveto /Courier FF 10 SF F ()S GR
+GS 80 582 moveto /Courier-Bold FF 10 SF F (ANALYSIS Command)S GR
+GS .5 LW 80 581 moveto /Courier-Bold FF 10 SF F (ANALYSIS Command)US GR
+GS 80 562 moveto /Courier FF 10 SF F (Summary:     select what type of linkage analysis to perform)S GR
+GS 80 552 moveto /Courier FF 10 SF F (Argument:    <'NPL', 'LOD', or 'BOTH'>)S GR
+GS 80 542 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 522 moveto /Courier FF 10 SF F (The 'analysis' command allows the user to select the method of)S GR
+GS 80 512 moveto /Courier FF 10 SF F (linkage analysis employed by the scan command.  One may select)S GR
+GS 80 502 moveto /Courier FF 10 SF F (one of three options:)S GR
+GS 80 492 moveto /Courier FF 10 SF F ()S GR
+GS 80 482 moveto /Courier FF 10 SF F (    NPL: the 'scan' and 'total' commands will produce only)S GR
+GS 80 472 moveto /Courier FF 10 SF F (         the non-parametric sharing statistics)S GR
+GS 80 462 moveto /Courier FF 10 SF F ()S GR
+GS 80 452 moveto /Courier FF 10 SF F (    LOD: the 'scan' and 'total' commands will produce only)S GR
+GS 80 442 moveto /Courier FF 10 SF F (         parametric LOD scores based on the model specified)S GR
+GS 80 432 moveto /Courier FF 10 SF F (         in the locus information file)S GR
+GS 80 422 moveto /Courier FF 10 SF F ()S GR
+GS 80 412 moveto /Courier FF 10 SF F (    BOTH: both NPL and LOD scores will be produced)S GR
+GS 80 402 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier FF 10 SF F (The 'analysis' option is set to BOTH when GENEHUNTER is started.)S GR
+GS 80 382 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier-Bold FF 10 SF F (SCORE Command)S GR
+GS .5 LW 80 341 moveto /Courier-Bold FF 10 SF F (SCORE Command)US GR
+GS 80 322 moveto /Courier FF 10 SF F (Summary:     select NPL scoring function)S GR
+GS 80 312 moveto /Courier FF 10 SF F (Argument:    <'pairs' or 'all'>)S GR
+GS 80 302 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 282 moveto /Courier FF 10 SF F (The 'score' command allows the user to select the NPL scoring function)S GR
+GS 80 272 moveto /Courier FF 10 SF F (to be used during analysis with the 'scan' command.  These functions )S GR
+GS 80 262 moveto /Courier FF 10 SF F (offer a measurement of the degree of sharing among affected individuals)S GR
+GS 80 252 moveto /Courier FF 10 SF F (and are not dependent on the specific model proposed for the disease)S GR
+GS 80 242 moveto /Courier FF 10 SF F (as the parametric LOD score is.  The statistic reported will represent)S GR
+GS 80 232 moveto /Courier FF 10 SF F (the deviation from Mendelian expectation observed and will roughly)S GR
+GS 80 222 moveto /Courier FF 10 SF F (follow the normal distribution.)S GR
+GS 80 212 moveto /Courier FF 10 SF F ()S GR
+GS 80 202 moveto /Courier FF 10 SF F (The 'pairs' function computes a score based on the degree of sharing)S GR
+GS 80 192 moveto /Courier FF 10 SF F (among all pairs of affected individuals in a pedigree.  This statistic )S GR
+GS 80 182 moveto /Courier FF 10 SF F (is similar to those used in non-parametric sib-pair or APM analyses.)S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F (The 'all' function examines all individuals simultaneously and assigns)S GR
+GS 80 152 moveto /Courier FF 10 SF F (a higher score when more of them share the same allele by descent.)S GR
+GS 80 142 moveto /Courier FF 10 SF F (It is our experience in extensive simulations and analysis of real)S GR
+GS 80 132 moveto /Courier FF 10 SF F (pedigree data that the 'all' statistic provides a more powerful test.)S GR
+GS 80 122 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 7
+)S GR
+GM showpage
+%%Page: ? 8
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (POSTSCRIPT OUTPUT Command \(abbreviation 'ps'\))S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (POSTSCRIPT OUTPUT Command \(abbreviation 'ps'\))US GR
+GS 80 722 moveto /Courier FF 10 SF F (Summary:     activate Postscript graphing capability)S GR
+GS 80 712 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 702 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 682 moveto /Courier FF 10 SF F (When the "postscript output" option is turned on, the "total stat" command)S GR
+GS 80 672 moveto /Courier FF 10 SF F (will prompt the user for filenames in which to store postscript graphs)S GR
+GS 80 662 moveto /Courier FF 10 SF F (for total LOD score, total NPL statistic, and total information content.)S GR
+GS 80 652 moveto /Courier FF 10 SF F (These files are ready for printing on any Postscript printer and can be)S GR
+GS 80 642 moveto /Courier FF 10 SF F (displayed by many screen browsers such as Ghostscript.  In addition, if)S GR
+GS 80 632 moveto /Courier FF 10 SF F (the 'haplotype' option is 'on', the scan command will produce pedigree)S GR
+GS 80 622 moveto /Courier FF 10 SF F (drawings with most likely haplotypes of original individuals and most)S GR
+GS 80 612 moveto /Courier FF 10 SF F (likely placements of recombinations.)S GR
+GS 80 602 moveto /Courier FF 10 SF F ()S GR
+GS 80 562 moveto /Courier-Bold FF 10 SF F (LETTERS Command)S GR
+GS .5 LW 80 561 moveto /Courier-Bold FF 10 SF F (LETTERS Command)US GR
+GS 80 542 moveto /Courier FF 10 SF F (Summary:     controls allele display in Postscript output)S GR
+GS 80 532 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 522 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 502 moveto /Courier FF 10 SF F (When the 'haplotype' and 'postscript' options are both turned on,)S GR
+GS 80 492 moveto /Courier FF 10 SF F (the 'scan' command produces postscript pedigree drawings with the )S GR
+GS 80 482 moveto /Courier FF 10 SF F (most likely haplotypes of original individuals displayed.  If )S GR
+GS 80 472 moveto /Courier FF 10 SF F ('letters' is on, these haplotypes will be drawn as letters representing)S GR
+GS 80 462 moveto /Courier FF 10 SF F (the founder chromosome inherited rather than the numeric genotypes)S GR
+GS 80 452 moveto /Courier FF 10 SF F (themselves.  Upon startup of Genehunter, 'letters' is off and these)S GR
+GS 80 442 moveto /Courier FF 10 SF F (drawings will display the actual alleles inherited.)S GR
+GS 80 432 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier-Bold FF 10 SF F (DRAWING SCALE Command \(abbreviation 'ds'\))S GR
+GS .5 LW 80 391 moveto /Courier-Bold FF 10 SF F (DRAWING SCALE Command \(abbreviation 'ds'\))US GR
+GS 80 372 moveto /Courier FF 10 SF F (Summary:     set scale of Postscript 'total' drawings)S GR
+GS 80 352 moveto /Courier FF 10 SF F (The 'drawing scale' command allows the user to select the type of)S GR
+GS 80 342 moveto /Courier FF 10 SF F (scaling used to draw the total NPL, LOD, and information content)S GR
+GS 80 332 moveto /Courier FF 10 SF F (pictures during the 'total' command.  The two options are to have)S GR
+GS 80 322 moveto /Courier FF 10 SF F (the genetic map \(along the x-axis\) fill the page, or to set a )S GR
+GS 80 312 moveto /Courier FF 10 SF F (constant numeric scale in dots per cM.  The latter option may be)S GR
+GS 80 302 moveto /Courier FF 10 SF F (used if you are interested in having the same scale used among)S GR
+GS 80 292 moveto /Courier FF 10 SF F (different runs of GENEHUNTER for later comparison of output. )S GR
+GS 80 282 moveto /Courier FF 10 SF F (There are roughly 650 dots available for drawing so a good choice)S GR
+GS 80 272 moveto /Courier FF 10 SF F (for scale would be roughly 650/\(length of largest chromosome\).)S GR
+GS 80 262 moveto /Courier FF 10 SF F (By default, the Postscript drawings will fill the page.)S GR
+GS 80 252 moveto /Courier FF 10 SF F ()S GR
+GS 80 212 moveto /Courier-Bold FF 10 SF F (OFF END Command)S GR
+GS .5 LW 80 211 moveto /Courier-Bold FF 10 SF F (OFF END Command)US GR
+GS 80 192 moveto /Courier FF 10 SF F (Summary:     Select how far to compute scores beyond ends of map)S GR
+GS 80 182 moveto /Courier FF 10 SF F (Argument:    <distance>)S GR
+GS 80 172 moveto /Courier FF 10 SF F (Default:     displays the current value)S GR
+GS 80 152 moveto /Courier FF 10 SF F (This command controls how far before the first marker and after the)S GR
+GS 80 142 moveto /Courier FF 10 SF F (last marker in a map scores will be calculated.  For example, if)S GR
+GS 80 132 moveto /Courier FF 10 SF F (off-end is set to 10.0, then subsequent scan commands will begin)S GR
+GS 80 122 moveto /Courier FF 10 SF F (calculating scores 10 cM before the first marker and continue)S GR
+GS 80 112 moveto /Courier FF 10 SF F (stepping through until 10 cM after the last marker.  The default value)S GR
+GS 80 102 moveto /Courier FF 10 SF F (of 'off end' is 0.0 cM. Calling 'off end' with no arguments causes)S GR
+GS 80 92 moveto /Courier FF 10 SF F (GENEHUNTER to report the current value.)S GR
+GS 80 82 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 8
+)S GR
+GM showpage
+%%Page: ? 9
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (Distances may be specified as either recombination-fractions or)S GR
+GS 80 732 moveto /Courier FF 10 SF F (centiMorgans, with the necessary assumption that any distance below )S GR
+GS 80 722 moveto /Courier FF 10 SF F (0.5 is assumed to be a recombination-fraction and any greater than or )S GR
+GS 80 712 moveto /Courier FF 10 SF F (equal to 0.5 is assumed to be in centiMorgans.)S GR
+GS 80 702 moveto /Courier FF 10 SF F ()S GR
+GS 80 662 moveto /Courier-Bold FF 10 SF F (INCREMENT Command)S GR
+GS .5 LW 80 661 moveto /Courier-Bold FF 10 SF F (INCREMENT Command)US GR
+GS 80 642 moveto /Courier FF 10 SF F (Summary:     Choose the scan step size)S GR
+GS 80 632 moveto /Courier FF 10 SF F (Arguments:   <'distance' or 'step'> <number>)S GR
+GS 80 612 moveto /Courier FF 10 SF F (If 'increment distance 2.0' is entered, the 'scan' command will)S GR
+GS 80 602 moveto /Courier FF 10 SF F (calculate LODscores and NPL statistics every 2.0 cM throughout the)S GR
+GS 80 592 moveto /Courier FF 10 SF F (genetic map selected \(regardless of the position of markers in that)S GR
+GS 80 582 moveto /Courier FF 10 SF F (map\) as follows \(in this example the off end distance is set to 6.0)S GR
+GS 80 572 moveto /Courier FF 10 SF F (cM\):)S GR
+GS 80 562 moveto /Courier FF 10 SF F ()S GR
+GS 80 552 moveto /Courier FF 10 SF F (    -6.0 \(6 cM before the first marker\), -4.0, -2.0, 0.0 \(the position)S GR
+GS 80 542 moveto /Courier FF 10 SF F (    of the first marker\), 2.0, 4.0, ...etc...until 6.0 cM after the last locus.)S GR
+GS 80 532 moveto /Courier FF 10 SF F ()S GR
+GS 80 522 moveto /Courier FF 10 SF F (If 'increment step 5' is selected, the scan command will calculate)S GR
+GS 80 512 moveto /Courier FF 10 SF F (scores at 5 equally spaced positions between each marker.  For example,)S GR
+GS 80 502 moveto /Courier FF 10 SF F (with a three-locus map with 10 and 15 cM intervals and 'off-end' set to)S GR
+GS 80 492 moveto /Courier FF 10 SF F (5.0 cM, maps will be computed at the following positions:)S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (    -5.0, -4.0, -3.0, -2.0, -1.0 \(equally spaced in the 5cM before the first marker\))S GR
+GS 80 462 moveto /Courier FF 10 SF F (    0.0, 2.0, 4.0, 6.0, 8.0 \(equally spaced in the 10 cM interval\))S GR
+GS 80 452 moveto /Courier FF 10 SF F (    10.0, 13.0, 16.0, 19.0, 22.0 \(equally spaced in the 15 cM interval\))S GR
+GS 80 442 moveto /Courier FF 10 SF F (    25.0, 26.0, 27.0, 28.0, 29.0, 30.0 \(equally spaced in the 5cM after the map\))S GR
+GS 80 432 moveto /Courier FF 10 SF F ()S GR
+GS 80 422 moveto /Courier FF 10 SF F (The default value of 'increment' is 'step 5'.  Calling 'increment' with no )S GR
+GS 80 412 moveto /Courier FF 10 SF F (arguments causes GENEHUNTER to report the current value.)S GR
+GS 80 402 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier FF 10 SF F (Note that the first \('distance'\) method is not guaranteed to hit every)S GR
+GS 80 382 moveto /Courier FF 10 SF F (marker position and should be considered inferior to the second)S GR
+GS 80 372 moveto /Courier FF 10 SF F (\('step'\) method, which will compute a map at every marker position.)S GR
+GS 80 362 moveto /Courier FF 10 SF F ()S GR
+GS 80 322 moveto /Courier-Bold FF 10 SF F (MAP FUNCTION Command)S GR
+GS .5 LW 80 321 moveto /Courier-Bold FF 10 SF F (MAP FUNCTION Command)US GR
+GS 80 302 moveto /Courier FF 10 SF F (Summary:     Choose a cM <-> rec-frac conversion function)S GR
+GS 80 292 moveto /Courier FF 10 SF F (Argument:    <'haldane' or 'kosambi'>)S GR
+GS 80 282 moveto /Courier FF 10 SF F (Default:     displays the current value)S GR
+GS 80 262 moveto /Courier FF 10 SF F (This command controls which mapping function is used to convert)S GR
+GS 80 252 moveto /Courier FF 10 SF F (centiMorgans to recombination-fractions and back again both in the)S GR
+GS 80 242 moveto /Courier FF 10 SF F (input and output of the program and in the internal calculations.)S GR
+GS 80 232 moveto /Courier FF 10 SF F (Currently only Haldane and Kosambi map functions are available.)S GR
+GS 80 222 moveto /Courier FF 10 SF F (The default 'map function' is Kosambi.)S GR
+GS 80 212 moveto /Courier FF 10 SF F ()S GR
+GS 80 172 moveto /Courier-Bold FF 10 SF F (UNITS Command)S GR
+GS .5 LW 80 171 moveto /Courier-Bold FF 10 SF F (UNITS Command)US GR
+GS 80 152 moveto /Courier FF 10 SF F (Summary:     Choose whether scan output is in cM or rec-frac)S GR
+GS 80 142 moveto /Courier FF 10 SF F (Argument:    <'cM' or 'rec-frac'>)S GR
+GS 80 132 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 112 moveto /Courier FF 10 SF F (The 'units' command enables the user to select whether the output from)S GR
+GS 80 102 moveto /Courier FF 10 SF F (the 'scan' command appears in recombination-fractions \(rf\) or centiMorgan)S GR
+GS 80 92 moveto /Courier FF 10 SF F (distance \(cM\).  The conversion function for centiMorgans to recombination )S GR
+GS 80 82 moveto /Courier FF 10 SF F (fractions can be set using the 'map function' command.  When GENEHUNTER)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 9
+)S GR
+GM showpage
+%%Page: ? 10
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (is started up, Kosambi centiMorgans are selected as output units.)S GR
+GS 80 732 moveto /Courier FF 10 SF F ()S GR
+GS 80 692 moveto /Courier-Bold FF 10 SF F (DISPLAY SCORES Command)S GR
+GS .5 LW 80 691 moveto /Courier-Bold FF 10 SF F (DISPLAY SCORES Command)US GR
+GS 80 672 moveto /Courier FF 10 SF F (Summary:     activate screen display of scores and haplotypes)S GR
+GS 80 662 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 652 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 632 moveto /Courier FF 10 SF F ('Display scores' is ON when GENEHUNTER  is started.)S GR
+GS 80 622 moveto /Courier FF 10 SF F ()S GR
+GS 80 612 moveto /Courier FF 10 SF F ()S GR
+GS 80 572 moveto /Courier-Bold FF 10 SF F (COMPUTE SHARING Command \(abbreviation 'cs'\))S GR
+GS .5 LW 80 571 moveto /Courier-Bold FF 10 SF F (COMPUTE SHARING Command \(abbreviation 'cs'\))US GR
+GS 80 552 moveto /Courier FF 10 SF F (Summary:     turn IBD matrix storage on/off)S GR
+GS 80 542 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 532 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 512 moveto /Courier FF 10 SF F (While scanning a pedigree, the program by default accumulates the )S GR
+GS 80 502 moveto /Courier FF 10 SF F (IBD inheritance probabilities \(IBD matrix\) for all pairs of relatives )S GR
+GS 80 492 moveto /Courier FF 10 SF F (in the pedigree.  The IBD matrix is used for the computation of TDT )S GR
+GS 80 482 moveto /Courier FF 10 SF F (scores, sib pair statistics and variance components analysis.  )S GR
+GS 80 472 moveto /Courier FF 10 SF F (If such analyses are not required, the user should turn off storage of )S GR
+GS 80 462 moveto /Courier FF 10 SF F (the IBD matrix using the command compute sharing off. In large )S GR
+GS 80 452 moveto /Courier FF 10 SF F (collections of highly informative pedigrees, storage of the IBD )S GR
+GS 80 442 moveto /Courier FF 10 SF F (matrix is the dominant memory requirement.)S GR
+GS 80 432 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier-Bold FF 10 SF F (DUMP REQUIREMENTS Command)S GR
+GS .5 LW 80 391 moveto /Courier-Bold FF 10 SF F (DUMP REQUIREMENTS Command)US GR
+GS 80 372 moveto /Courier FF 10 SF F (Summary:     estimate memory requirements instead of scanning the)S GR
+GS 80 362 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 352 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 332 moveto /Courier FF 10 SF F (This command sets a flag that modifies the behavior of the program.  )S GR
+GS 80 322 moveto /Courier FF 10 SF F (When the flag is set, scanning a pedigree simply reports the memory )S GR
+GS 80 312 moveto /Courier FF 10 SF F (requirements.  The researcher can add/subtract pedigree members or )S GR
+GS 80 302 moveto /Courier FF 10 SF F (modify the marker map and get immediate feedback before proceeding )S GR
+GS 80 292 moveto /Courier FF 10 SF F (with the full analysis. Time requirements are not reported, but in )S GR
+GS 80 282 moveto /Courier FF 10 SF F (the absence of inbreeding loops, it is safe to assume that time )S GR
+GS 80 272 moveto /Courier FF 10 SF F (and memory requirements scale proportionally.  We report only )S GR
+GS 80 262 moveto /Courier FF 10 SF F (memory allocation that scales exponentially with pedigree size )S GR
+GS 80 252 moveto /Courier FF 10 SF F (and we do not report requirements for storage of the IBD matrix.)S GR
+GS 80 242 moveto /Courier FF 10 SF F ()S GR
+GS 80 202 moveto /Courier-Bold FF 10 SF F (HAPLOTYPE METHOD Command)S GR
+GS .5 LW 80 201 moveto /Courier-Bold FF 10 SF F (HAPLOTYPE METHOD Command)US GR
+GS 80 182 moveto /Courier FF 10 SF F (Summary:     choose algorithm used for haplotyping)S GR
+GS 80 172 moveto /Courier FF 10 SF F (Argument:    <'Viterbi' or 'MaxProb'>)S GR
+GS 80 162 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 142 moveto /Courier FF 10 SF F (There are two standard solutions to haplotype reconstruction.  )S GR
+GS 80 132 moveto /Courier FF 10 SF F (One is based on selecting the most likely inheritance vector )S GR
+GS 80 122 moveto /Courier FF 10 SF F (at each locus and the other \(Viterbi algorithm\) selects the )S GR
+GS 80 112 moveto /Courier FF 10 SF F (most likely set of vectors considering all loci simultaneously. )S GR
+GS 80 102 moveto /Courier FF 10 SF F (While the second solution has theoretical appeal because it )S GR
+GS 80 92 moveto /Courier FF 10 SF F (finds a global maximum, in practice both methods yield )S GR
+GS 80 82 moveto /Courier FF 10 SF F (similar results; especially when used for the analysis of )S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 10
+)S GR
+GM showpage
+%%Page: ? 11
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (pedigrees with high information content.  Currently only the )S GR
+GS 80 732 moveto /Courier FF 10 SF F (first approach \(MaxProb\) takes advantage of space reduction.  )S GR
+GS 80 722 moveto /Courier FF 10 SF F (With this approach, haplotype reconstruction adds )S GR
+GS 80 712 moveto /Courier FF 10 SF F (a few percent to the overall computational time and does not )S GR
+GS 80 702 moveto /Courier FF 10 SF F (add to the memory requirements.)S GR
+GS 80 692 moveto /Courier FF 10 SF F ()S GR
+GS 80 682 moveto /Courier FF 10 SF F ()S GR
+GS 80 672 moveto /Courier FF 10 SF F ()S GR
+GS 80 662 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                        Mapping Commands                    Page 11
+)S GR
+GM showpage
+%%Page: ? 12
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(3\) SIBS QUALITATIVE TRAIT MAPPING COMMANDS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(3\) SIBS QUALITATIVE TRAIT MAPPING COMMANDS)US GR
+GS 80 722 moveto /Courier FF 10 SF F (      )S GR
+GS 80 712 moveto /Courier FF 10 SF F (Commands to map loci using affectation status.)S GR
+GS 80 672 moveto /Courier-Bold FF 10 SF F (ESTIMATE Command)S GR
+GS .5 LW 80 671 moveto /Courier-Bold FF 10 SF F (ESTIMATE Command)US GR
+GS 80 652 moveto /Courier FF 10 SF F (Summary:     maximum likelihood estimate of IBD sharing)S GR
+GS 80 642 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 622 moveto /Courier FF 10 SF F (      )S GR
+GS 80 612 moveto /Courier FF 10 SF F (Usage -- To run the command just type 'estimate'; no arguments are)S GR
+GS 80 602 moveto /Courier FF 10 SF F (needed.  GENEHUNTER will first ask you if you want to analyze your data)S GR
+GS 80 592 moveto /Courier FF 10 SF F (under the assumption of no dominance variance, or under the assumption)S GR
+GS 80 582 moveto /Courier FF 10 SF F (of dominance variance where Holman's triangle is applied:)S GR
+GS 80 572 moveto /Courier FF 10 SF F ()S GR
+GS 80 562 moveto /Courier FF 10 SF F (    analyze under the assumption of no dominance variance? y/n [n])S GR
+GS 80 552 moveto /Courier FF 10 SF F ()S GR
+GS 80 542 moveto /Courier FF 10 SF F (The default is to perform the analysis with the assumption of)S GR
+GS 80 532 moveto /Courier FF 10 SF F (dominance variance.)S GR
+GS 80 522 moveto /Courier FF 10 SF F ()S GR
+GS 80 512 moveto /Courier FF 10 SF F (GENEHUNTER will then query you for the filenames to store the text and)S GR
+GS 80 502 moveto /Courier FF 10 SF F (postscript output respectively.  You will be alerted if either of the)S GR
+GS 80 492 moveto /Courier FF 10 SF F (chosen filenames already exist.  )S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (    )S GR
+GS 80 462 moveto /Courier FF 10 SF F (Output -- The text file consists of the columns:)S GR
+GS 80 452 moveto /Courier FF 10 SF F (           <position>    <z0>    <z1>    <z2>  <loglike> )S GR
+GS 80 442 moveto /Courier FF 10 SF F (    )S GR
+GS 80 432 moveto /Courier FF 10 SF F (where the z-values are the calculated maximum likelihood proportions.)S GR
+GS 80 422 moveto /Courier FF 10 SF F (At the end of the text output is a time-stamped summary of the session)S GR
+GS 80 412 moveto /Courier FF 10 SF F (settings when the analysis was run.  The first postscript output file)S GR
+GS 80 402 moveto /Courier FF 10 SF F (is a graph of position vs. loglike and the second is a plot of how the)S GR
+GS 80 392 moveto /Courier FF 10 SF F (maximum likelihood sharing proportions change across the region.  The)S GR
+GS 80 382 moveto /Courier FF 10 SF F (marker names are given along the x-axis and the distance examined in)S GR
+GS 80 372 moveto /Courier FF 10 SF F (the analysis is given at end of the x-axis \(this may be larger than)S GR
+GS 80 362 moveto /Courier FF 10 SF F (the map distance if you have specified an off-end distance\).)S GR
+GS 80 352 moveto /Courier FF 10 SF F (           )S GR
+GS 80 342 moveto /Courier FF 10 SF F (Background -- 'estimate' scans the selected map region and identifies)S GR
+GS 80 332 moveto /Courier FF 10 SF F (regions of significant excess allele sharing.)S GR
+GS 80 322 moveto /Courier FF 10 SF F ()S GR
+GS 80 312 moveto /Courier FF 10 SF F (Note that the LOD score is never negative, because the maximum)S GR
+GS 80 302 moveto /Courier FF 10 SF F (likelihood solution for z0, z1, and z2 can never be worse than the)S GR
+GS 80 292 moveto /Courier FF 10 SF F (Mendelian segregation expectation.)S GR
+GS 80 252 moveto /Courier-Bold FF 10 SF F (EXCLUDE Command)S GR
+GS .5 LW 80 251 moveto /Courier-Bold FF 10 SF F (EXCLUDE Command)US GR
+GS 80 232 moveto /Courier FF 10 SF F (Summary:     exclusion mapping )S GR
+GS 80 222 moveto /Courier FF 10 SF F (Arguments:   <relative risk ratio hypotheses>)S GR
+GS 80 202 moveto /Courier FF 10 SF F (Usage --> )S GR
+GS 80 192 moveto /Courier FF 10 SF F (command line:)S GR
+GS 80 182 moveto /Courier FF 10 SF F (    )S GR
+GS 80 172 moveto /Courier FF 10 SF F (    npl:6> exclude)S GR
+GS 80 162 moveto /Courier FF 10 SF F (You are then given the option of inputting a set of z's or relative)S GR
+GS 80 152 moveto /Courier FF 10 SF F (risk values \(the input queries will be different depending on whether)S GR
+GS 80 142 moveto /Courier FF 10 SF F (you want to analyze your data under the assumption of no dominance)S GR
+GS 80 132 moveto /Courier FF 10 SF F (variance or not\).)S GR
+GS 80 122 moveto /Courier FF 10 SF F (    )S GR
+GS 80 112 moveto /Courier FF 10 SF F (Output --> The text file consists of tabbed columns in the format:)S GR
+GS 80 102 moveto /Courier FF 10 SF F (    )S GR
+GS 80 92 moveto /Courier FF 10 SF F (    position    z2-1    z2-2    z2-3 ... etc.)S GR
+GS 80 82 moveto /Courier FF 10 SF F (    )S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Sibs Qualitative Trait Commands                    Page 12
+)S GR
+GM showpage
+%%Page: ? 13
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (\(You should be able to use this file as input to a plotting program if)S GR
+GS 80 732 moveto /Courier FF 10 SF F (you don't have access to a postscript printer.\)  At the end of the)S GR
+GS 80 722 moveto /Courier FF 10 SF F (text file is a time-stamped summary of the session settings.  The)S GR
+GS 80 712 moveto /Courier FF 10 SF F (postscript file consists of multiple y-axis LOD score plots for each)S GR
+GS 80 702 moveto /Courier FF 10 SF F (relative risk value/set of z's and gives the distance examined in the)S GR
+GS 80 692 moveto /Courier FF 10 SF F (analysis at end of the x-axis \(this may be larger than the map)S GR
+GS 80 682 moveto /Courier FF 10 SF F (distance if you have specified an off-end distance\).  A horizontal)S GR
+GS 80 672 moveto /Courier FF 10 SF F (dashed line is drawn at the traditional exclusion criterion of Z < -2.)S GR
+GS 80 662 moveto /Courier FF 10 SF F (    )S GR
+GS 80 652 moveto /Courier FF 10 SF F (Background --> Exclusion mapping is used to identify and exclude)S GR
+GS 80 642 moveto /Courier FF 10 SF F (regions unlikely to have a major effect on the trait you are mapping.)S GR
+GS 80 632 moveto /Courier FF 10 SF F (GENEHUNTER does this by comparing the likelihood of the observed sharing)S GR
+GS 80 622 moveto /Courier FF 10 SF F (proportion of 0, 1 and 2 alleles between affected sibs \(z0,z1,z2\), to)S GR
+GS 80 612 moveto /Courier FF 10 SF F (the likelihood under the Mendelian expectation of a0=1/4, a1=1/2, and)S GR
+GS 80 602 moveto /Courier FF 10 SF F (a2=1/4.  When using GENEHUNTER under the asssumption of no dominance the)S GR
+GS 80 592 moveto /Courier FF 10 SF F (sharing proportions are given by:)S GR
+GS 80 582 moveto /Courier FF 10 SF F (    )S GR
+GS 80 572 moveto /Courier FF 10 SF F (                          z0 = a0/Ls)S GR
+GS 80 562 moveto /Courier FF 10 SF F (                          z1 = a1)S GR
+GS 80 552 moveto /Courier FF 10 SF F (                          z2 = a2\(\(2Ls-1\)/Ls\) )S GR
+GS 80 542 moveto /Courier FF 10 SF F (    )S GR
+GS 80 532 moveto /Courier FF 10 SF F (where Ls = lambda-sub-S, the relative risk ratio for a sib, defined)S GR
+GS 80 522 moveto /Courier FF 10 SF F (as:)S GR
+GS 80 512 moveto /Courier FF 10 SF F (    prevalence of the trait in siblings of affected individuals)S GR
+GS 80 502 moveto /Courier FF 10 SF F (     ---------------------------------------------------------)S GR
+GS 80 492 moveto /Courier FF 10 SF F (        prevalence of the trait in the population at large)S GR
+GS 80 482 moveto /Courier FF 10 SF F (    )S GR
+GS 80 472 moveto /Courier FF 10 SF F (Note that Ls = 1 when there is no observed difference in prevalence of)S GR
+GS 80 462 moveto /Courier FF 10 SF F (sibs vs the population \(z0=a0, z1=a1, z2=a2 and LOD = 0\).  If Ls < 1,)S GR
+GS 80 452 moveto /Courier FF 10 SF F (it would imply that there was some protective advantage in having an)S GR
+GS 80 442 moveto /Courier FF 10 SF F (affected sib.  Since neither of these cases are interesting and/or)S GR
+GS 80 432 moveto /Courier FF 10 SF F (reasonable, only Ls values > 1 are allowed.  \(The no dominance)S GR
+GS 80 422 moveto /Courier FF 10 SF F (variance assumption allows us to simplify the sharing proportions)S GR
+GS 80 412 moveto /Courier FF 10 SF F (above to the one variable Ls.  With dominance variance Ls = Lo where)S GR
+GS 80 402 moveto /Courier FF 10 SF F (Lo = relative risk ratio for an offspring, and Lm-1=2\(Ls-1\) where Lm)S GR
+GS 80 392 moveto /Courier FF 10 SF F (is the relative risk ratio for a monozygotic twin.\))S GR
+GS 80 382 moveto /Courier FF 10 SF F (    )S GR
+GS 80 372 moveto /Courier FF 10 SF F (The likelihood under Bayes theorem is:)S GR
+GS 80 362 moveto /Courier FF 10 SF F (    L\(pos\) = \(z0*p0+z1*p1+z2*p2\) / \(a0*p0+a1*p1+a2*p2\))S GR
+GS 80 352 moveto /Courier FF 10 SF F (and the LOD score is calculated by summing log10\(L\(pos\)\) across)S GR
+GS 80 342 moveto /Courier FF 10 SF F (pedigrees for each position.)S GR
+GS 80 332 moveto /Courier FF 10 SF F (    )S GR
+GS 80 322 moveto /Courier FF 10 SF F (The relations for z0, z1, and z2 above hold if multiple loci are)S GR
+GS 80 312 moveto /Courier FF 10 SF F (involved in the trait, provided that the loci interact)S GR
+GS 80 302 moveto /Courier FF 10 SF F (multiplicatively and the lambda values are defined as the component of)S GR
+GS 80 292 moveto /Courier FF 10 SF F (the relative risk attributable to the locus.)S GR
+GS 80 282 moveto /Courier FF 10 SF F (    )S GR
+GS 80 272 moveto /Courier FF 10 SF F (More details on the analytical method are present in the publication)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Sibs Qualitative Trait Commands                    Page 13
+)S GR
+GM showpage
+%%Page: ? 14
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(4\) SIBS QUANTITATIVE TRAIT LOCI \(QTL\) MAPPING COMMANDS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(4\) SIBS QUANTITATIVE TRAIT LOCI \(QTL\) MAPPING COMMANDS)US GR
+GS 80 722 moveto /Courier FF 10 SF F (    )S GR
+GS 80 712 moveto /Courier FF 10 SF F (Commands to map loci using numerical phenotype scorings.)S GR
+GS 80 672 moveto /Courier-Bold FF 10 SF F (HASEMAN ELSTON Command)S GR
+GS .5 LW 80 671 moveto /Courier-Bold FF 10 SF F (HASEMAN ELSTON Command)US GR
+GS 80 652 moveto /Courier FF 10 SF F (Summary:     traditional & EM Haseman-Elston analysis)S GR
+GS 80 642 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 622 moveto /Courier FF 10 SF F (    )S GR
+GS 80 612 moveto /Courier FF 10 SF F (Usage --  After typing the command you will be queried as to which)S GR
+GS 80 602 moveto /Courier FF 10 SF F (phenotype you want to analyze \(if you have loaded more than one\), and)S GR
+GS 80 592 moveto /Courier FF 10 SF F (then queried for files to store the text output for the traditional)S GR
+GS 80 582 moveto /Courier FF 10 SF F (haseman-elston and EM haseman-elston analyses, as well as the filename)S GR
+GS 80 572 moveto /Courier FF 10 SF F (for the postscript output.  )S GR
+GS 80 562 moveto /Courier FF 10 SF F ()S GR
+GS 80 552 moveto /Courier FF 10 SF F (Output -- The traditional and EM haseman-elston output files have the columns:)S GR
+GS 80 542 moveto /Courier FF 10 SF F ()S GR
+GS 80 532 moveto /Courier FF 10 SF F (	  <position>     <beta>     <LOD>     <t>)S GR
+GS 80 522 moveto /Courier FF 10 SF F ()S GR
+GS 80 512 moveto /Courier FF 10 SF F (At the bottom of each of these text output file is a time-stamped)S GR
+GS 80 502 moveto /Courier FF 10 SF F (summary of the session variables when the command was run.  This)S GR
+GS 80 492 moveto /Courier FF 10 SF F (summary will also list which phenotype was selected and in the case of)S GR
+GS 80 482 moveto /Courier FF 10 SF F (the EM algorithm, the convergence limit that was used.  The postscript)S GR
+GS 80 472 moveto /Courier FF 10 SF F (output file has a plot of both the traditional and EM results.)S GR
+GS 80 462 moveto /Courier FF 10 SF F ()S GR
+GS 80 452 moveto /Courier FF 10 SF F (Note1: The EM algorithm has been found to have very rare instabilities)S GR
+GS 80 442 moveto /Courier FF 10 SF F (in large intervals between markers; if there is a sudden peak in the)S GR
+GS 80 432 moveto /Courier FF 10 SF F (EM plot make sure a similarly shaped peak also appears in the)S GR
+GS 80 422 moveto /Courier FF 10 SF F (traditional haseman-elston results.  \(The nonparametric method does)S GR
+GS 80 412 moveto /Courier FF 10 SF F (not have these instabilities either and can also be used to verify)S GR
+GS 80 402 moveto /Courier FF 10 SF F (your results.\))S GR
+GS 80 392 moveto /Courier FF 10 SF F ()S GR
+GS 80 382 moveto /Courier FF 10 SF F (Note2: In order to run this command you must have selected more than)S GR
+GS 80 372 moveto /Courier FF 10 SF F (two pedigrees/pairs -- which shouldn't be a problem since it won't be)S GR
+GS 80 362 moveto /Courier FF 10 SF F (very significant using any less!)S GR
+GS 80 322 moveto /Courier-Bold FF 10 SF F (ML VARIANCE Command)S GR
+GS .5 LW 80 321 moveto /Courier-Bold FF 10 SF F (ML VARIANCE Command)US GR
+GS 80 302 moveto /Courier FF 10 SF F (Summary:     maximum likelihood QTL variance estimation)S GR
+GS 80 292 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 272 moveto /Courier FF 10 SF F (    )S GR
+GS 80 262 moveto /Courier FF 10 SF F (Usage --  After typing the command you will be queried as to which)S GR
+GS 80 252 moveto /Courier FF 10 SF F (phenotype you want to analyze \(if you have loaded more than one\), and)S GR
+GS 80 242 moveto /Courier FF 10 SF F (then queried for a files to store the text and postscript output.)S GR
+GS 80 232 moveto /Courier FF 10 SF F ()S GR
+GS 80 222 moveto /Courier FF 10 SF F (Output -- The text output file has the format:)S GR
+GS 80 212 moveto /Courier FF 10 SF F ()S GR
+GS 80 202 moveto /Courier FF 10 SF F (	  <position>     <LOD>     <sigsq0>     <sigsq1>    <sigsq2>)S GR
+GS 80 192 moveto /Courier FF 10 SF F ()S GR
+GS 80 182 moveto /Courier FF 10 SF F (At the bottom of each of these text output file is a time-stamped)S GR
+GS 80 172 moveto /Courier FF 10 SF F (summary of the session variables when the command was run.  This)S GR
+GS 80 162 moveto /Courier FF 10 SF F (summary will also list which phenotype was selected and the)S GR
+GS 80 152 moveto /Courier FF 10 SF F (convergence limit that was used.  The postscript output file is a plot)S GR
+GS 80 142 moveto /Courier FF 10 SF F (of position vs. LOD.)S GR
+GS 80 132 moveto /Courier FF 10 SF F ()S GR
+GS 80 122 moveto /Courier FF 10 SF F (Note: This EM-based algorithm has been found to have very rare)S GR
+GS 80 112 moveto /Courier FF 10 SF F (instabilities in large intervals between markers; if there is a sudden)S GR
+GS 80 102 moveto /Courier FF 10 SF F (peak in the plot you can verify it by checking it against the results)S GR
+GS 80 92 moveto /Courier FF 10 SF F (of the nonparametric method, which is not subject to the same)S GR
+GS 80 82 moveto /Courier FF 10 SF F (instabilities.  )S GR
+GS 80 72 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                       Sibs QTL commands                    Page 14
+)S GR
+GM showpage
+%%Page: ? 15
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (NO DOM VAR Command)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (NO DOM VAR Command)US GR
+GS 80 722 moveto /Courier FF 10 SF F (Summary:     maxlike QTL variance est. under no-dominance assmp.)S GR
+GS 80 712 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 692 moveto /Courier FF 10 SF F (    )S GR
+GS 80 682 moveto /Courier FF 10 SF F (Usage -- After typing the command you will be queried as to which)S GR
+GS 80 672 moveto /Courier FF 10 SF F (phenotype you want to analyze \(if you have loaded more than one\), and)S GR
+GS 80 662 moveto /Courier FF 10 SF F (then queried for a files to store the text and postscript output.)S GR
+GS 80 652 moveto /Courier FF 10 SF F ()S GR
+GS 80 642 moveto /Courier FF 10 SF F (Output -- The text output file has the format:)S GR
+GS 80 632 moveto /Courier FF 10 SF F ()S GR
+GS 80 622 moveto /Courier FF 10 SF F (	  <position>     <LOD>     <sigsq0>     <sigsq1>    <sigsq2>)S GR
+GS 80 612 moveto /Courier FF 10 SF F ()S GR
+GS 80 602 moveto /Courier FF 10 SF F (At the bottom of each of these text output file is a time-stamped)S GR
+GS 80 592 moveto /Courier FF 10 SF F (summary of the session variables when the command was run.  This)S GR
+GS 80 582 moveto /Courier FF 10 SF F (summary will also list which phenotype was selected and the)S GR
+GS 80 572 moveto /Courier FF 10 SF F (convergence limit that was used.  The postscript output file is a plot)S GR
+GS 80 562 moveto /Courier FF 10 SF F (of position vs. LOD.)S GR
+GS 80 552 moveto /Courier FF 10 SF F ()S GR
+GS 80 542 moveto /Courier FF 10 SF F ()S GR
+GS 80 532 moveto /Courier FF 10 SF F (Note: This EM-based algorithm has been found to have very rare)S GR
+GS 80 522 moveto /Courier FF 10 SF F (instabilities in large intervals between markers; if there is a sudden)S GR
+GS 80 512 moveto /Courier FF 10 SF F (peak in the plot you can verify it by checking it against the results)S GR
+GS 80 502 moveto /Courier FF 10 SF F (of the nonparametric method, which is not subject to the same)S GR
+GS 80 492 moveto /Courier FF 10 SF F (instabilities.  )S GR
+GS 80 452 moveto /Courier-Bold FF 10 SF F (NONPARAMETRIC Command)S GR
+GS .5 LW 80 451 moveto /Courier-Bold FF 10 SF F (NONPARAMETRIC Command)US GR
+GS 80 432 moveto /Courier FF 10 SF F (Summary:     non-parametric QTL analysis)S GR
+GS 80 422 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 402 moveto /Courier FF 10 SF F (    )S GR
+GS 80 392 moveto /Courier FF 10 SF F (Usage -- After typing the command you will be queried as to which)S GR
+GS 80 382 moveto /Courier FF 10 SF F (phenotype you want to analyze \(if you have loaded more than one\), and)S GR
+GS 80 372 moveto /Courier FF 10 SF F (then queried for a files to store the text and postscript output.)S GR
+GS 80 362 moveto /Courier FF 10 SF F ()S GR
+GS 80 352 moveto /Courier FF 10 SF F (Output -- The text output file has the format:)S GR
+GS 80 342 moveto /Courier FF 10 SF F ()S GR
+GS 80 332 moveto /Courier FF 10 SF F (	  <position>     <Z-score>)S GR
+GS 80 322 moveto /Courier FF 10 SF F ()S GR
+GS 80 312 moveto /Courier FF 10 SF F (At the bottom of each of these text output file is a time-stamped)S GR
+GS 80 302 moveto /Courier FF 10 SF F (summary of the session variables when the command was run.  This)S GR
+GS 80 292 moveto /Courier FF 10 SF F (summary will also list which phenotype was selected and the)S GR
+GS 80 282 moveto /Courier FF 10 SF F (convergence limit that was used.  The postscript output file is a plot)S GR
+GS 80 272 moveto /Courier FF 10 SF F (of position vs. Z-score.)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                       Sibs QTL commands                    Page 15
+)S GR
+GM showpage
+%%Page: ? 16
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(5\) OTHER SIBS COMMANDS )S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(5\) OTHER SIBS COMMANDS )US GR
+GS 80 732 moveto /Courier FF 10 SF F (of position vs. Z-score.)S GR
+GS 80 692 moveto /Courier-Bold FF 10 SF F (PAIRS USED Command)S GR
+GS .5 LW 80 691 moveto /Courier-Bold FF 10 SF F (PAIRS USED Command)US GR
+GS 80 672 moveto /Courier FF 10 SF F (Summary:     select what pair combinations will be used)S GR
+GS 80 662 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 642 moveto /Courier FF 10 SF F (    )S GR
+GS 80 632 moveto /Courier FF 10 SF F ()S GR
+GS 80 622 moveto /Courier FF 10 SF F (If you have loaded more than two sibs in any of your sibships this)S GR
+GS 80 612 moveto /Courier FF 10 SF F (command allows you to include the extra sibs in the analysis commands)S GR
+GS 80 602 moveto /Courier FF 10 SF F (\(all sibs are automatically included for phase information if parents)S GR
+GS 80 592 moveto /Courier FF 10 SF F (are missing\).  When using 'all pairs', each pair is considered as an)S GR
+GS 80 582 moveto /Courier FF 10 SF F (independent pedigree but a weight \(2/num_affecteds\) is factored in to)S GR
+GS 80 572 moveto /Courier FF 10 SF F (counteract inflation of significance due to the statistical dependence)S GR
+GS 80 562 moveto /Courier FF 10 SF F (among these pairs.)S GR
+GS 80 552 moveto /Courier FF 10 SF F ()S GR
+GS 80 542 moveto /Courier FF 10 SF F (Simply type 'pairs used' and indicate which pair setting you would)S GR
+GS 80 532 moveto /Courier FF 10 SF F (like to use:)S GR
+GS 80 522 moveto /Courier FF 10 SF F ()S GR
+GS 80 512 moveto /Courier FF 10 SF F (sibpair:1> pairs used)S GR
+GS 80 502 moveto /Courier FF 10 SF F ()S GR
+GS 80 492 moveto /Courier FF 10 SF F (the current pair setting is: *first affected/phenotyped sibpair only*)S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (  Possible pair options:)S GR
+GS 80 462 moveto /Courier FF 10 SF F (   1. First pair of affected/phenotyped sibs)S GR
+GS 80 452 moveto /Courier FF 10 SF F (   2. All independent pairs of affected/phenotyped sibs* )S GR
+GS 80 442 moveto /Courier FF 10 SF F (   3. All pairs of affected/phenotyped sibs*)S GR
+GS 80 432 moveto /Courier FF 10 SF F (   4. All pairs pf affected/phenotyped sibs-UNWEIGHTED)S GR
+GS 80 422 moveto /Courier FF 10 SF F ()S GR
+GS 80 412 moveto /Courier FF 10 SF F (Enter the index of the analysis you want to use [1]: 2)S GR
+GS 80 402 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier FF 10 SF F (*"independent" pairs of sibs are created by taking the first sib)S GR
+GS 80 382 moveto /Courier FF 10 SF F (paired with sibs 2...n \(for a three-sib sibship this will mean the)S GR
+GS 80 372 moveto /Courier FF 10 SF F (sharing for pairs 1-2 & 1-3 will be computed\). Therefore, the results)S GR
+GS 80 362 moveto /Courier FF 10 SF F (can be different if you rearrange the order of the sibship.  "all")S GR
+GS 80 352 moveto /Courier FF 10 SF F (pairs are created by taking the first sib paired with sibs 2...n, the)S GR
+GS 80 342 moveto /Courier FF 10 SF F (second sib paired with 3...n, etc.  For a four-sib sibship this means)S GR
+GS 80 332 moveto /Courier FF 10 SF F (the sharing for pairs 1-2, 1-3, 1-4, 2-3, 2-4 and 3-4 will be)S GR
+GS 80 322 moveto /Courier FF 10 SF F (computed.  The sibs are considered as part of a whole family when)S GR
+GS 80 312 moveto /Courier FF 10 SF F (inheritance vectors are determined and then each pair is treated as a)S GR
+GS 80 302 moveto /Courier FF 10 SF F (essentially a separate pedigree for the purposes of analysis.)S GR
+GS 80 292 moveto /Courier FF 10 SF F ()S GR
+GS 80 282 moveto /Courier FF 10 SF F (You DO NOT need to re-scan for a change in the pair setting to take effect.)S GR
+GS 80 272 moveto /Courier FF 10 SF F ()S GR
+GS 80 262 moveto /Courier FF 10 SF F (The default is to use the first pair of affected/phenotyped sibs.)S GR
+GS 80 222 moveto /Courier-Bold FF 10 SF F (DUMP IBD Command)S GR
+GS .5 LW 80 221 moveto /Courier-Bold FF 10 SF F (DUMP IBD Command)US GR
+GS 80 202 moveto /Courier FF 10 SF F (Summary:     dump the ibd distribution to a text file)S GR
+GS 80 192 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 172 moveto /Courier FF 10 SF F (    This command allows you to output the calculated likelihood of)S GR
+GS 80 162 moveto /Courier FF 10 SF F (sharing 0, 1 or 2 alleles for each relative pair within each pedigree,)S GR
+GS 80 152 moveto /Courier FF 10 SF F (possibly for use in another program. \(You will be queried for the)S GR
+GS 80 142 moveto /Courier FF 10 SF F (filename to store it in.\))S GR
+GS 80 132 moveto /Courier FF 10 SF F ()S GR
+GS 80 122 moveto /Courier FF 10 SF F (The output format is:)S GR
+GS 80 112 moveto /Courier FF 10 SF F ()S GR
+GS 80 102 moveto /Courier FF 10 SF F (<pos> <pedigree> <indiv1-indiv2> <priorz0> <priorz1> <priorz2> <z0> <z1> <z2>)S GR
+GS 80 92 moveto /Courier FF 10 SF F ()S GR
+GS 80 82 moveto /Courier FF 10 SF F (This command has been expanded from the original MAPMAKER/SIBS command)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Other pair analysis commands                    Page 16
+)S GR
+GM showpage
+%%Page: ? 17
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (to include all non-founder relative pairs \(regardless of relationship)S GR
+GS 80 732 moveto /Courier FF 10 SF F (or affected status\).)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Other pair analysis commands                    Page 17
+)S GR
+GM showpage
+%%Page: ? 18
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(6\) VARIANCE COMPONENTS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(6\) VARIANCE COMPONENTS)US GR
+GS 80 732 moveto /Courier FF 10 SF F (or affected status\).)S GR
+GS 80 692 moveto /Courier-Bold FF 10 SF F (VARIANCE COMPONENTS Command)S GR
+GS .5 LW 80 691 moveto /Courier-Bold FF 10 SF F (VARIANCE COMPONENTS Command)US GR
+GS 80 672 moveto /Courier FF 10 SF F (Summary:     run variance components analysis)S GR
+GS 80 662 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 642 moveto /Courier FF 10 SF F (This command looks for evidence of quantitative trait loci \(QTLs\). )S GR
+GS 80 632 moveto /Courier FF 10 SF F (At each scan position, the program determines whether a significant amount of the )S GR
+GS 80 622 moveto /Courier FF 10 SF F (variance in a quantitative trait can be attributed to a QTL at that position.)S GR
+GS 80 612 moveto /Courier FF 10 SF F (Specifically, it calculates maximum likelihood values for the mean trait value)S GR
+GS 80 602 moveto /Courier FF 10 SF F (\(separately for each sex, if desired\), additive and dominance variance)S GR
+GS 80 592 moveto /Courier FF 10 SF F (components for the QTL, additive and dominance variance components for)S GR
+GS 80 582 moveto /Courier FF 10 SF F (other, unlinked loci, and an environmental variance component. One or both)S GR
+GS 80 572 moveto /Courier FF 10 SF F (of the dominance components can be optionally excluded. In addition,)S GR
+GS 80 562 moveto /Courier FF 10 SF F (the program can incorporate covariate effects by estimating the)S GR
+GS 80 552 moveto /Courier FF 10 SF F (regression of the trait value on a given covariate value. The significance)S GR
+GS 80 542 moveto /Courier FF 10 SF F (of the QTL effects is tested by comparing the maximum likelihood model)S GR
+GS 80 532 moveto /Courier FF 10 SF F (with another one in which the QTL variance components are constrained)S GR
+GS 80 522 moveto /Courier FF 10 SF F (to equal zero. The likelihood ratio of the two models is used to)S GR
+GS 80 512 moveto /Courier FF 10 SF F (calculate a LOD score which can be compared to a chi-squared)S GR
+GS 80 502 moveto /Courier FF 10 SF F (distribtion as in classical methods of QTL analysis.)S GR
+GS 80 492 moveto /Courier FF 10 SF F ()S GR
+GS 80 482 moveto /Courier FF 10 SF F (*Data preparation*)S GR
+GS 80 472 moveto /Courier FF 10 SF F (Phenotype values should be included in the pedigree file, after the)S GR
+GS 80 462 moveto /Courier FF 10 SF F (genotype values for each individual. Covariates should be listed)S GR
+GS 80 452 moveto /Courier FF 10 SF F (immediately after the phenotypes. Multiple values may be entered, up to)S GR
+GS 80 442 moveto /Courier FF 10 SF F (the numbers given by the constants MAX_PHENOTYPES and MAX_COVARIATES in)S GR
+GS 80 432 moveto /Courier FF 10 SF F (npl.h. Each phenotype should be indicated in the map file by a single)S GR
+GS 80 422 moveto /Courier FF 10 SF F (line reading "0 2" followed by five empty lines \(These are needed to)S GR
+GS 80 412 moveto /Courier FF 10 SF F (maintain consistency with the LINKAGE file format. The data expected by)S GR
+GS 80 402 moveto /Courier FF 10 SF F (LINKAGE in these lines are not used by Genehunter and can be excluded\).)S GR
+GS 80 392 moveto /Courier FF 10 SF F (Each covariate should be indicated with a single line reading "4 0". In)S GR
+GS 80 382 moveto /Courier FF 10 SF F (addition, the total number of loci \(the first number on the first line)S GR
+GS 80 372 moveto /Courier FF 10 SF F (of the map file\) should include the number of phenotypes and)S GR
+GS 80 362 moveto /Courier FF 10 SF F (covariates, as well as the number of markers and qualitative traits. )S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (*Running the program*)S GR
+GS 80 332 moveto /Courier FF 10 SF F (When the "variance components" command is entered, the user is prompted )S GR
+GS 80 322 moveto /Courier FF 10 SF F (for names for the output files and is then asked whether to include dominance )S GR
+GS 80 312 moveto /Courier FF 10 SF F (variance components for the unlinked loci and for the QTL. The user is then)S GR
+GS 80 302 moveto /Courier FF 10 SF F (given the option of entering starting estimates for the model's)S GR
+GS 80 292 moveto /Courier FF 10 SF F (parameters, rather than letting the program come up with it's own)S GR
+GS 80 282 moveto /Courier FF 10 SF F (estimates. This option is provided because the program's ability to)S GR
+GS 80 272 moveto /Courier FF 10 SF F (converge on the maximum likelihood values is sometimes sensitive to the)S GR
+GS 80 262 moveto /Courier FF 10 SF F (starting guesses. Trying out different starting values and seeing)S GR
+GS 80 252 moveto /Courier FF 10 SF F (whether the same result is obtained provides a check on the correctness)S GR
+GS 80 242 moveto /Courier FF 10 SF F (of the results. This should probably be done with all analyses, but is)S GR
+GS 80 232 moveto /Courier FF 10 SF F (especially needed if the program is yielding odd results, such as)S GR
+GS 80 222 moveto /Courier FF 10 SF F (negative or unrealistically high LOD scores. If manual input is chosen,)S GR
+GS 80 212 moveto /Courier FF 10 SF F (the program first displays the total variance of the trait value being)S GR
+GS 80 202 moveto /Courier FF 10 SF F (examined, as well as the mean trait value \(separately for males and)S GR
+GS 80 192 moveto /Courier FF 10 SF F (females if this option has been chosen\). These figures can be helpful)S GR
+GS 80 182 moveto /Courier FF 10 SF F (in choosing starting values.)S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F (*Output*)S GR
+GS 80 152 moveto /Courier FF 10 SF F (The output file shows a LOD score for each scan position, along with)S GR
+GS 80 142 moveto /Courier FF 10 SF F (estimates of the means, variance components, and covariate regression)S GR
+GS 80 132 moveto /Courier FF 10 SF F (coefficients for that position. The corresponding estimates for the)S GR
+GS 80 122 moveto /Courier FF 10 SF F (null model are also reported. Because the program can sometimes fail to)S GR
+GS 80 112 moveto /Courier FF 10 SF F (converge on an estimate for some positions, the output indicates for)S GR
+GS 80 102 moveto /Courier FF 10 SF F (each position whether convergence occurred. When it does not occur, the)S GR
+GS 80 92 moveto /Courier FF 10 SF F (output shows the estimates for the last position which did converge. If)S GR
+GS 80 82 moveto /Courier FF 10 SF F (the program frequently fails to converge, it may be necessary to raise)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Commands for variance components analysis of QTLs                    Page 18
+)S GR
+GM showpage
+%%Page: ? 19
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (the maximum number of iterations allowed in the estimating algorithm )S GR
+GS 80 732 moveto /Courier FF 10 SF F (\(MAXITS in the file varcom.c\). If postscript output is switched on, the)S GR
+GS 80 722 moveto /Courier FF 10 SF F (program also produces two graphics files. One contains a plot of LOD)S GR
+GS 80 712 moveto /Courier FF 10 SF F (score versus position, and the other a plot of the proportion of total)S GR
+GS 80 702 moveto /Courier FF 10 SF F (phenotypic variance accounted for by each component of the maximum)S GR
+GS 80 692 moveto /Courier FF 10 SF F (likelihood model, versus position. )S GR
+GS 80 682 moveto /Courier FF 10 SF F ()S GR
+GS 80 642 moveto /Courier-Bold FF 10 SF F (SET STARTING VALUES Command)S GR
+GS .5 LW 80 641 moveto /Courier-Bold FF 10 SF F (SET STARTING VALUES Command)US GR
+GS 80 622 moveto /Courier FF 10 SF F (Summary:     choose method for initial estimates of parameters)S GR
+GS 80 612 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 592 moveto /Courier FF 10 SF F (This command determines how the variance components command makes its )S GR
+GS 80 582 moveto /Courier FF 10 SF F (initial parameter estimates. To use, enter "set starting values" and choose )S GR
+GS 80 572 moveto /Courier FF 10 SF F (the desired option:)S GR
+GS 80 562 moveto /Courier FF 10 SF F ()S GR
+GS 80 552 moveto /Courier FF 10 SF F (   npl:1> set starting values)S GR
+GS 80 542 moveto /Courier FF 10 SF F ()S GR
+GS 80 532 moveto /Courier FF 10 SF F (   Genehunter currently uses a constant fraction of total phenotypic variance.)S GR
+GS 80 522 moveto /Courier FF 10 SF F ()S GR
+GS 80 512 moveto /Courier FF 10 SF F (	Possible starting values:)S GR
+GS 80 502 moveto /Courier FF 10 SF F (	 1. ML estimate from adjacent position)S GR
+GS 80 492 moveto /Courier FF 10 SF F (	 2. Constant fraction of total phenotypic variance)S GR
+GS 80 482 moveto /Courier FF 10 SF F (   Enter the index of the start values you want to use [2]: )S GR
+GS 80 472 moveto /Courier FF 10 SF F ()S GR
+GS 80 462 moveto /Courier FF 10 SF F (The first method simply divides the total trait variance evenly among the )S GR
+GS 80 452 moveto /Courier FF 10 SF F (variance components of the model. Thus it uses the same initial values for )S GR
+GS 80 442 moveto /Courier FF 10 SF F (each position. The second method does this for the first position, but )S GR
+GS 80 432 moveto /Courier FF 10 SF F (thereafter uses the maximum likelihood values for the last position. The )S GR
+GS 80 422 moveto /Courier FF 10 SF F (second method is generally faster, because adjacent postions usually have )S GR
+GS 80 412 moveto /Courier FF 10 SF F (similar maximum likelihood estimates, hence the algorithm requires fewer )S GR
+GS 80 402 moveto /Courier FF 10 SF F (iterations to converge when it starts near its destination. However, the )S GR
+GS 80 392 moveto /Courier FF 10 SF F (method can sometimes prevent convergence on the true maximum likelihood )S GR
+GS 80 382 moveto /Courier FF 10 SF F (estimate, instead settling on a local maximum near the maximum likelihood )S GR
+GS 80 372 moveto /Courier FF 10 SF F (values of the adjacent position. The first method, slower but more reliable, )S GR
+GS 80 362 moveto /Courier FF 10 SF F (is the default.)S GR
+GS 80 322 moveto /Courier-Bold FF 10 SF F (MEANS BY SEX Command)S GR
+GS .5 LW 80 321 moveto /Courier-Bold FF 10 SF F (MEANS BY SEX Command)US GR
+GS 80 302 moveto /Courier FF 10 SF F (Summary:     choose whether to estimate means by sex)S GR
+GS 80 292 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 272 moveto /Courier FF 10 SF F (This command determines whether the variance components command estimates )S GR
+GS 80 262 moveto /Courier FF 10 SF F (means separately by sex. To use, simply enter "means by sex" and indicate )S GR
+GS 80 252 moveto /Courier FF 10 SF F (the desired setting:)S GR
+GS 80 242 moveto /Courier FF 10 SF F ()S GR
+GS 80 232 moveto /Courier FF 10 SF F (   npl:1> means by sex)S GR
+GS 80 222 moveto /Courier FF 10 SF F ()S GR
+GS 80 212 moveto /Courier FF 10 SF F (   Genehunter currently estimates male and female means separately.)S GR
+GS 80 202 moveto /Courier FF 10 SF F ()S GR
+GS 80 192 moveto /Courier FF 10 SF F (	1. Estimate a single mean)S GR
+GS 80 182 moveto /Courier FF 10 SF F (	2. Estimate male and female means separately)S GR
+GS 80 172 moveto /Courier FF 10 SF F (   Enter the index of the option you want to use [2]:)S GR
+GS 80 162 moveto /Courier FF 10 SF F ()S GR
+GS 80 152 moveto /Courier FF 10 SF F (The default setting of [2] should improve the method's power )S GR
+GS 80 142 moveto /Courier FF 10 SF F (to detect linkage when sex actually has an effect on the trait's value.)S GR
+GS 80 132 moveto /Courier FF 10 SF F (Setting [1] can slightly speed things up when no such effects are thought )S GR
+GS 80 122 moveto /Courier FF 10 SF F (to exist, or when insufficient data exist for one sex.)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Commands for variance components analysis of QTLs                    Page 19
+)S GR
+GM showpage
+%%Page: ? 20
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(7\) TDT COMMANDS)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(7\) TDT COMMANDS)US GR
+GS 80 722 moveto /Courier FF 10 SF F (GENEHUNTER now contains a standard implementation of the transmission)S GR
+GS 80 712 moveto /Courier FF 10 SF F (disequilibrium test \(TDT\) along with several extensions for using)S GR
+GS 80 702 moveto /Courier FF 10 SF F (missing data, multiple loci, and estimating significance via simulation.)S GR
+GS 80 662 moveto /Courier-Bold FF 10 SF F (TDT Command)S GR
+GS .5 LW 80 661 moveto /Courier-Bold FF 10 SF F (TDT Command)US GR
+GS 80 642 moveto /Courier FF 10 SF F (Summary:     standard single locus TDT)S GR
+GS 80 632 moveto /Courier FF 10 SF F (Argument:    <file name>)S GR
+GS 80 612 moveto /Courier FF 10 SF F (The 'tdt' command performs the traditional Transmission Disequilibrium)S GR
+GS 80 602 moveto /Courier FF 10 SF F (Test \(Spielman, McGinnis, and Ewens, Am J Hum Genet. 1993 Mar;52\(3\):506-16.\))S GR
+GS 80 592 moveto /Courier FF 10 SF F (on the Linkage-style pedigree file specified as the argument.)S GR
+GS 80 582 moveto /Courier FF 10 SF F (Transmissions from homozygous parents are not counted \(the obligately)S GR
+GS 80 572 moveto /Courier FF 10 SF F (provide a transmitted and untransmitted copy of the same allele\) and)S GR
+GS 80 562 moveto /Courier FF 10 SF F (cases where one parent is missing are used only when the genotyped)S GR
+GS 80 552 moveto /Courier FF 10 SF F (parent and the proband are both distinct heterozygotes \(Curtis and)S GR
+GS 80 542 moveto /Courier FF 10 SF F (Sham, Am J Hum Genet. 1995 Mar;56\(3\):811-2.\)  In addition, the)S GR
+GS 80 532 moveto /Courier FF 10 SF F (transmissions and non-transmissions are stored for use by multi-locus)S GR
+GS 80 522 moveto /Courier FF 10 SF F (TDT commands \(tdt2, tdt3, tdt4\).  )S GR
+GS 80 512 moveto /Courier FF 10 SF F ()S GR
+GS 80 502 moveto /Courier FF 10 SF F (The case where the both parents and the proband have the same)S GR
+GS 80 492 moveto /Courier FF 10 SF F (heterozygous genotype are counted \(as a transmission and)S GR
+GS 80 482 moveto /Courier FF 10 SF F (non-transmission of each allele\) but are not stored for use in the)S GR
+GS 80 472 moveto /Courier FF 10 SF F (multi-locus test.  As noted by Dudbridge, et. al \(Am J Hum Genet. 2000)S GR
+GS 80 462 moveto /Courier FF 10 SF F (Jun; 66\(6\):2009-2112\), the elimination of such cases may lead to a)S GR
+GS 80 452 moveto /Courier FF 10 SF F (slight upward bias in type I error in multiple locus TDTs and results)S GR
+GS 80 442 moveto /Courier FF 10 SF F (in transmitted/untransmitted ratios that clearly overestimate the)S GR
+GS 80 432 moveto /Courier FF 10 SF F (strength of the underlying gene effect.  An option exists \("dhskip on"\))S GR
+GS 80 422 moveto /Courier FF 10 SF F (which eliminates all cases in which the two parents are identically)S GR
+GS 80 412 moveto /Courier FF 10 SF F (heterozygous \(whether or not the offspring can reconstruct phase\) and)S GR
+GS 80 402 moveto /Courier FF 10 SF F (use of this option results in a conservative test but a robust estimate)S GR
+GS 80 392 moveto /Courier FF 10 SF F (of gene effect as estimated by transmission ratio.  The correction )S GR
+GS 80 382 moveto /Courier FF 10 SF F (recommended by Dudbridge, et. al., can be trivially reconstructed from)S GR
+GS 80 372 moveto /Courier FF 10 SF F (the results of multiple-locus TDT with this option on or off - their )S GR
+GS 80 362 moveto /Courier FF 10 SF F (recommendation is to count each case in which unreconstructed heterozygotes)S GR
+GS 80 352 moveto /Courier FF 10 SF F (are recovered by a homozygous offspring as one transmission rather than two.)S GR
+GS 80 342 moveto /Courier FF 10 SF F (With dhskip off these cases are counted twice and with it on they are not)S GR
+GS 80 332 moveto /Courier FF 10 SF F (counted, therefore adding half the difference to the result with dhskip)S GR
+GS 80 322 moveto /Courier FF 10 SF F (on produces the recommended test.)S GR
+GS 80 312 moveto /Courier FF 10 SF F ()S GR
+GS 80 272 moveto /Courier-Bold FF 10 SF F (TDT2 Command)S GR
+GS .5 LW 80 271 moveto /Courier-Bold FF 10 SF F (TDT2 Command)US GR
+GS 80 252 moveto /Courier FF 10 SF F (Summary:     two locus TDT)S GR
+GS 80 242 moveto /Courier FF 10 SF F (Argument:    <offset between markers to examine>)S GR
+GS 80 232 moveto /Courier FF 10 SF F (Default:     analyze adjacent markers \(offset=1\))S GR
+GS 80 212 moveto /Courier FF 10 SF F (The 'tdt2' command computes the two-locus version of the TDT.  The identical)S GR
+GS 80 202 moveto /Courier FF 10 SF F (rules for counting transmissions and non-transmissions are employed and)S GR
+GS 80 192 moveto /Courier FF 10 SF F (as in the standard single marker TDT.  If an offset is provided as an argument,)S GR
+GS 80 182 moveto /Courier FF 10 SF F (the analysis will be done on pairs of markers as follows \(1 and 1+offset,)S GR
+GS 80 172 moveto /Courier FF 10 SF F (2 and 2+offset, 3 and 3+offset, etc.\).  By default, offset is set to 1 so)S GR
+GS 80 162 moveto /Courier FF 10 SF F (with no argument specified, 'tdt2' will produce a two-locus TDT test for)S GR
+GS 80 152 moveto /Courier FF 10 SF F (marker pairs in map order \(1 and 2, 2 and 3, 3 and 4, etc.\)  By nature,)S GR
+GS 80 142 moveto /Courier FF 10 SF F (this model assumes there is no recombination between adjacent markers)S GR
+GS 80 132 moveto /Courier FF 10 SF F (\(or at least not a significant amount\) which would interfere with the)S GR
+GS 80 122 moveto /Courier FF 10 SF F (detection of potential founder haplotypes.  Therefore it is probably most)S GR
+GS 80 112 moveto /Courier FF 10 SF F (useful on closely spaced markers and/or in more recently founded populations.)S GR
+GS 80 102 moveto /Courier FF 10 SF F (See note regarding phase reconstruction in 'help tdt'.)S GR
+GS 80 92 moveto /Courier FF 10 SF F (This command is only available after the 'tdt' analysis of a pedigree file.)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Transmission Disequilibrium Testing                    Page 20
+)S GR
+GM showpage
+%%Page: ? 21
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (TDT3 Command)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (TDT3 Command)US GR
+GS 80 722 moveto /Courier FF 10 SF F (Summary:     three locus TDT)S GR
+GS 80 702 moveto /Courier FF 10 SF F (Computes a three-locus TDT \(see 'tdt2' for a more details about)S GR
+GS 80 692 moveto /Courier FF 10 SF F (multi-locus TDTs\).  This command is only available after the 'tdt')S GR
+GS 80 682 moveto /Courier FF 10 SF F (analysis of a pedigree file.)S GR
+GS 80 672 moveto /Courier FF 10 SF F ()S GR
+GS 80 632 moveto /Courier-Bold FF 10 SF F (TDT4 Command)S GR
+GS .5 LW 80 631 moveto /Courier-Bold FF 10 SF F (TDT4 Command)US GR
+GS 80 612 moveto /Courier FF 10 SF F (Summary:     four locus TDT)S GR
+GS 80 592 moveto /Courier FF 10 SF F (Computes a four-locus TDT \(see 'tdt2' for a more details about)S GR
+GS 80 582 moveto /Courier FF 10 SF F (multi-locus TDTs\).  This command is only available after the 'tdt')S GR
+GS 80 572 moveto /Courier FF 10 SF F (analysis of a pedigree file.)S GR
+GS 80 562 moveto /Courier FF 10 SF F ()S GR
+GS 80 522 moveto /Courier-Bold FF 10 SF F (PERM1 Command)S GR
+GS .5 LW 80 521 moveto /Courier-Bold FF 10 SF F (PERM1 Command)US GR
+GS 80 502 moveto /Courier FF 10 SF F (Summary:     permutation test for determining TDT significance)S GR
+GS 80 492 moveto /Courier FF 10 SF F (Argument:    <number of simulations>)S GR
+GS 80 472 moveto /Courier FF 10 SF F (Since the standard application of the TDT usually involves the)S GR
+GS 80 462 moveto /Courier FF 10 SF F (analysis of numerous alleles at numerous markers, a significant)S GR
+GS 80 452 moveto /Courier FF 10 SF F (correction is required to interpret the significance of any one)S GR
+GS 80 442 moveto /Courier FF 10 SF F (result.  Treating the num_markers x num_alleles tests as independent)S GR
+GS 80 432 moveto /Courier FF 10 SF F (is extremely conservative since a\) the tests of the alleles at each)S GR
+GS 80 422 moveto /Courier FF 10 SF F (marker are not independent and b\) there will be very rare alleles)S GR
+GS 80 412 moveto /Courier FF 10 SF F (which will penalize an additional degree of freedom without any chance)S GR
+GS 80 402 moveto /Courier FF 10 SF F (of providing results of interest.  A better test of significance is)S GR
+GS 80 392 moveto /Courier FF 10 SF F (provided by a permutation method in the 'perm1' command as follows:)S GR
+GS 80 382 moveto /Courier FF 10 SF F ()S GR
+GS 80 372 moveto /Courier FF 10 SF F (* create a new data set by taking each pair of transmitted and )S GR
+GS 80 362 moveto /Courier FF 10 SF F (  untransmitted alleles and arbitrarily \(at p=0.50\) reversing the)S GR
+GS 80 352 moveto /Courier FF 10 SF F (  assignment of which was transmitted)S GR
+GS 80 342 moveto /Courier FF 10 SF F ()S GR
+GS 80 332 moveto /Courier FF 10 SF F (* tally and store the results of the TDT for this new data set)S GR
+GS 80 322 moveto /Courier FF 10 SF F ()S GR
+GS 80 312 moveto /Courier FF 10 SF F (* repeat 1000 or more \(the number of simulations is indicated in )S GR
+GS 80 302 moveto /Courier FF 10 SF F (  the argument to 'perm1'\), comparing each simulated data set to )S GR
+GS 80 292 moveto /Courier FF 10 SF F (  the actual results observed in the real data set)S GR
+GS 80 282 moveto /Courier FF 10 SF F ()S GR
+GS 80 272 moveto /Courier FF 10 SF F ()S GR
+GS 80 262 moveto /Courier FF 10 SF F (After the simulations are completed, a report indicating )S GR
+GS 80 252 moveto /Courier FF 10 SF F ()S GR
+GS 80 242 moveto /Courier FF 10 SF F (* how many of the permuted data sets had a higher maximum value)S GR
+GS 80 232 moveto /Courier FF 10 SF F (  and)S GR
+GS 80 222 moveto /Courier FF 10 SF F (* how many of the permuted data sets had more results above certain )S GR
+GS 80 212 moveto /Courier FF 10 SF F (  thresholds \(.01, .001\))S GR
+GS 80 202 moveto /Courier FF 10 SF F ()S GR
+GS 80 192 moveto /Courier FF 10 SF F (is displayed providing a better estimate of the significance of the)S GR
+GS 80 182 moveto /Courier FF 10 SF F (observed data.  This command is only available after the 'tdt')S GR
+GS 80 172 moveto /Courier FF 10 SF F (analysis of a pedigree file.)S GR
+GS 80 162 moveto /Courier FF 10 SF F ()S GR
+GS 80 152 moveto /Courier FF 10 SF F (PERMUTATION SUMMARY:)S GR
+GS 80 142 moveto /Courier FF 10 SF F (12 of 1000 simulations had a larger maximum value than the real best \(15.42\))S GR
+GS 80 132 moveto /Courier FF 10 SF F (48 of 1000 simulations had as many tests \(22\) exceeding p=.01)S GR
+GS 80 122 moveto /Courier FF 10 SF F (19 of 1000 simulations had as many tests \(3\) exceeding p=.001)S GR
+GS 80 112 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Transmission Disequilibrium Testing                    Page 21
+)S GR
+GM showpage
+%%Page: ? 22
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (PERM2 Command)S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (PERM2 Command)US GR
+GS 80 722 moveto /Courier FF 10 SF F (Summary:     permutation test for determining TDT significance)S GR
+GS 80 712 moveto /Courier FF 10 SF F (Argument:    <number of simulations>)S GR
+GS 80 692 moveto /Courier FF 10 SF F (This test performs the same permutation test as in 'perm1' but instead)S GR
+GS 80 682 moveto /Courier FF 10 SF F (examines all permutations of all two locus haplotypes formed by)S GR
+GS 80 672 moveto /Courier FF 10 SF F (adjacent markers and markers separated by 1 in the current map order.)S GR
+GS 80 662 moveto /Courier FF 10 SF F (The results can be interpreted as in the 'perm1' command.  This)S GR
+GS 80 652 moveto /Courier FF 10 SF F (command is only available after the 'tdt' analysis of a pedigree file.)S GR
+GS 80 642 moveto /Courier FF 10 SF F ()S GR
+GS 80 602 moveto /Courier-Bold FF 10 SF F (DHSKIP Command)S GR
+GS .5 LW 80 601 moveto /Courier-Bold FF 10 SF F (DHSKIP Command)US GR
+GS 80 582 moveto /Courier FF 10 SF F (Summary:     treatment of cases in which parents are identically )S GR
+GS 80 572 moveto /Courier FF 10 SF F (Argument:    <'on' or 'off'>)S GR
+GS 80 562 moveto /Courier FF 10 SF F (Default:     displays the current setting)S GR
+GS 80 542 moveto /Courier FF 10 SF F (The elimination of cases in which haplotypes cannot be reconstructed)S GR
+GS 80 532 moveto /Courier FF 10 SF F (results in multiple-locus TDTs with subtle flaws.  First, the)S GR
+GS 80 522 moveto /Courier FF 10 SF F (transmission ratio \(which is used to estimate gene effect\) is an)S GR
+GS 80 512 moveto /Courier FF 10 SF F (overestimate since cases in which one copy of a haplotype was)S GR
+GS 80 502 moveto /Courier FF 10 SF F (transmitted and one was untransmitted are not counted.  Secondly, as)S GR
+GS 80 492 moveto /Courier FF 10 SF F (pointed out by Dudbridge, et. al.  \(Am J Hum Genet. 2000 Jun;)S GR
+GS 80 482 moveto /Courier FF 10 SF F (66\(6\):2009-2112\), the elimination of such cases may lead to a slight)S GR
+GS 80 472 moveto /Courier FF 10 SF F (upward bias in type I error in multiple locus TDTs.  Turning dhskip on)S GR
+GS 80 462 moveto /Courier FF 10 SF F (before the tdt command computes TDTs excluding cases in which both)S GR
+GS 80 452 moveto /Courier FF 10 SF F (parents are identically heterozygous \(providing a conservative test and)S GR
+GS 80 442 moveto /Courier FF 10 SF F (robust estimation of gene effect\).  See "help tdt" for more information)S GR
+GS 80 432 moveto /Courier FF 10 SF F (about use of this command.)S GR
+GS 80 422 moveto /Courier FF 10 SF F ()S GR
+GS 80 412 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Transmission Disequilibrium Testing                    Page 22
+)S GR
+GM showpage
+%%Page: ? 23
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (\(8\) ADDITIONAL COMMANDS )S GR
+GS .5 LW 80 741 moveto /Courier-Bold FF 10 SF F (\(8\) ADDITIONAL COMMANDS )US GR
+GS 80 722 moveto /Courier FF 10 SF F (There are several basic features which GENEHUNTER provides to make the)S GR
+GS 80 712 moveto /Courier FF 10 SF F (program more friendly and useful. These include on-line help \('help'\),)S GR
+GS 80 702 moveto /Courier FF 10 SF F (the ability to record session output \('photo'\), and the ability to accept)S GR
+GS 80 692 moveto /Courier FF 10 SF F (input from a batch file \('run'\).)S GR
+GS 80 682 moveto /Courier FF 10 SF F ()S GR
+GS 80 642 moveto /Courier-Bold FF 10 SF F (HELP Command \(abbreviation '?'\))S GR
+GS .5 LW 80 641 moveto /Courier-Bold FF 10 SF F (HELP Command \(abbreviation '?'\))US GR
+GS 80 622 moveto /Courier FF 10 SF F (Summary:     GENEHUNTER on-line help facility)S GR
+GS 80 612 moveto /Courier FF 10 SF F (Argument:    <command or topic>)S GR
+GS 80 592 moveto /Courier FF 10 SF F ('Help' displays on-line help information for GENEHUNTER commands and)S GR
+GS 80 582 moveto /Courier FF 10 SF F (features.  Typing 'help' alone produces a list of available topics and)S GR
+GS 80 572 moveto /Courier FF 10 SF F (commands.  For a general description of a numbered topic, type 'help)S GR
+GS 80 562 moveto /Courier FF 10 SF F (<number>', where <number> is the displayed number of the topic.  For)S GR
+GS 80 552 moveto /Courier FF 10 SF F (help on a more specific command or feature, type 'help <name>', for)S GR
+GS 80 542 moveto /Courier FF 10 SF F (example:)S GR
+GS 80 532 moveto /Courier FF 10 SF F ()S GR
+GS 80 522 moveto /Courier FF 10 SF F (    npl:1> help haplotype)S GR
+GS 80 512 moveto /Courier FF 10 SF F ()S GR
+GS 80 502 moveto /Courier FF 10 SF F (The on-line help is an exact duplicate of the Postscript reference)S GR
+GS 80 492 moveto /Courier FF 10 SF F (manual \(gh.ps\) which accompanies the distribution.)S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 442 moveto /Courier-Bold FF 10 SF F (PHOTO Command)S GR
+GS .5 LW 80 441 moveto /Courier-Bold FF 10 SF F (PHOTO Command)US GR
+GS 80 422 moveto /Courier FF 10 SF F (Summary:     record the output of a session in a file)S GR
+GS 80 412 moveto /Courier FF 10 SF F (Argument:    <file name>)S GR
+GS 80 392 moveto /Courier FF 10 SF F (The "photo" command is used to save a copy of the current GENEHUNTER)S GR
+GS 80 382 moveto /Courier FF 10 SF F (session \(input and output\) in a text file. If you type "photo <file name>",)S GR
+GS 80 372 moveto /Courier FF 10 SF F (for example,)S GR
+GS 80 362 moveto /Courier FF 10 SF F ()S GR
+GS 80 352 moveto /Courier FF 10 SF F (    npl:1> photo sample.out)S GR
+GS 80 342 moveto /Courier FF 10 SF F ()S GR
+GS 80 332 moveto /Courier FF 10 SF F (all input and output from that point on will be copied into the specified)S GR
+GS 80 322 moveto /Courier FF 10 SF F (file \(here, the file named "sample.out"\).  Typing "photo off" or quitting)S GR
+GS 80 312 moveto /Courier FF 10 SF F (GENEHUNTER terminates this process and closes the photo file. The default)S GR
+GS 80 302 moveto /Courier FF 10 SF F (extension for a transcript file is ".out".  The 'photo' command will append)S GR
+GS 80 292 moveto /Courier FF 10 SF F (program output to the specified file, so output from several sessions may be)S GR
+GS 80 282 moveto /Courier FF 10 SF F (collected in the same file if desired.)S GR
+GS 80 272 moveto /Courier FF 10 SF F ()S GR
+GS 80 232 moveto /Courier-Bold FF 10 SF F (RUN Command)S GR
+GS .5 LW 80 231 moveto /Courier-Bold FF 10 SF F (RUN Command)US GR
+GS 80 212 moveto /Courier FF 10 SF F (Summary:     instruct GENEHUNTER to take input from a file)S GR
+GS 80 202 moveto /Courier FF 10 SF F (Argument:    <file name>)S GR
+GS 80 182 moveto /Courier FF 10 SF F (The "run" command instructs GENEHUNTER to take a series of commands)S GR
+GS 80 172 moveto /Courier FF 10 SF F (from any text file. This file should contain lines of commands and)S GR
+GS 80 162 moveto /Courier FF 10 SF F (other input just as they would be typed into GENEHUNTER interactively.)S GR
+GS 80 152 moveto /Courier FF 10 SF F ()S GR
+GS 80 142 moveto /Courier FF 10 SF F (     For example, you might want to use a 'run' file to save setup)S GR
+GS 80 132 moveto /Courier FF 10 SF F (commands for loading your data:)S GR
+GS 80 122 moveto /Courier FF 10 SF F ()S GR
+GS 80 112 moveto /Courier FF 10 SF F (    load markers test.loci)S GR
+GS 80 102 moveto /Courier FF 10 SF F (    increment step 5)S GR
+GS 80 92 moveto /Courier FF 10 SF F (    postscript on)S GR
+GS 80 82 moveto /Courier FF 10 SF F (    count recs on)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Helpful Shell Commands                    Page 23
+)S GR
+GM showpage
+%%Page: ? 24
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F (    haplotype off)S GR
+GS 80 732 moveto /Courier FF 10 SF F ()S GR
+GS 80 722 moveto /Courier FF 10 SF F (and could be run with the command)S GR
+GS 80 712 moveto /Courier FF 10 SF F ()S GR
+GS 80 702 moveto /Courier FF 10 SF F (    npl:1> run setup.in)S GR
+GS 80 692 moveto /Courier FF 10 SF F ()S GR
+GS 80 682 moveto /Courier FF 10 SF F (where 'setup.in' is the name of the file containing the 5 lines of commands)S GR
+GS 80 672 moveto /Courier FF 10 SF F (above.  This feature is especially useful for providing input to GENEHUNTER)S GR
+GS 80 662 moveto /Courier FF 10 SF F (during long runs on data files with many pedigrees which you may wish to)S GR
+GS 80 652 moveto /Courier FF 10 SF F (let run overnight or at least without any user input.)S GR
+GS 80 642 moveto /Courier FF 10 SF F ()S GR
+GS 80 602 moveto /Courier-Bold FF 10 SF F (SYSTEM Command)S GR
+GS .5 LW 80 601 moveto /Courier-Bold FF 10 SF F (SYSTEM Command)US GR
+GS 80 582 moveto /Courier FF 10 SF F (Summary:     execute a command under the operating system)S GR
+GS 80 572 moveto /Courier FF 10 SF F (Argument:    <system command>)S GR
+GS 80 552 moveto /Courier FF 10 SF F (The 'system' command is used to temporarily interrupt GENEHUNTER and)S GR
+GS 80 542 moveto /Courier FF 10 SF F (start up a new command interpreter from the operating system.  Commands )S GR
+GS 80 532 moveto /Courier FF 10 SF F (which are normally typed to the operating system may then be issued.)S GR
+GS 80 522 moveto /Courier FF 10 SF F (You can return to GENEHUNTER by typing 'exit' or control-D in most)S GR
+GS 80 512 moveto /Courier FF 10 SF F (operating systems.  If an argument is supplied to 'system', the)S GR
+GS 80 502 moveto /Courier FF 10 SF F (argument is interpreted just as a normal command issued to the)S GR
+GS 80 492 moveto /Courier FF 10 SF F (operating system.  For example:)S GR
+GS 80 482 moveto /Courier FF 10 SF F ()S GR
+GS 80 472 moveto /Courier FF 10 SF F (    npl:4> system lp results.out)S GR
+GS 80 462 moveto /Courier FF 10 SF F ()S GR
+GS 80 452 moveto /Courier FF 10 SF F (would execute the printing command on your operating system and then return)S GR
+GS 80 442 moveto /Courier FF 10 SF F (control immediately to GENEHUNTER.)S GR
+GS 80 432 moveto /Courier FF 10 SF F ()S GR
+GS 80 392 moveto /Courier-Bold FF 10 SF F (CHANGE DIRECTORY Command \(abbreviation 'cd'\))S GR
+GS .5 LW 80 391 moveto /Courier-Bold FF 10 SF F (CHANGE DIRECTORY Command \(abbreviation 'cd'\))US GR
+GS 80 372 moveto /Courier FF 10 SF F (Summary:     change the current directory)S GR
+GS 80 362 moveto /Courier FF 10 SF F (Argument:    <new directory>)S GR
+GS 80 342 moveto /Courier FF 10 SF F (The 'cd' command works essentially the same way it does under Unix.  By)S GR
+GS 80 332 moveto /Courier FF 10 SF F (default, all files are read or written from the current directory unless)S GR
+GS 80 322 moveto /Courier FF 10 SF F (specified otherwise. )S GR
+GS 80 312 moveto /Courier FF 10 SF F ()S GR
+GS 80 272 moveto /Courier-Bold FF 10 SF F (TIME Command)S GR
+GS .5 LW 80 271 moveto /Courier-Bold FF 10 SF F (TIME Command)US GR
+GS 80 252 moveto /Courier FF 10 SF F (Summary:     display the current time)S GR
+GS 80 242 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 222 moveto /Courier FF 10 SF F (Display the current time from the system clock.)S GR
+GS 80 212 moveto /Courier FF 10 SF F ()S GR
+GS 80 172 moveto /Courier-Bold FF 10 SF F (QUIT Command \(abbreviation 'q'\))S GR
+GS .5 LW 80 171 moveto /Courier-Bold FF 10 SF F (QUIT Command \(abbreviation 'q'\))US GR
+GS 80 152 moveto /Courier FF 10 SF F (Summary:     exit session)S GR
+GS 80 142 moveto /Courier FF 10 SF F (No Arguments)S GR
+GS 80 122 moveto /Courier FF 10 SF F (Assures that the program exits properly.)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                    Helpful Shell Commands                    Page 24
+)S GR
+GM showpage
+%%Page: ? 25
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (GENEHUNTER 1.0 COMMAND REFERENCE:)S GR
+GS 80 722 moveto /Courier FF 10 SF F ()S GR
+GS 80 712 moveto /Courier FF 10 SF F (  \(1\) DATA PREPARATION COMMANDS ...................................... 1)S GR
+GS 80 702 moveto /Courier FF 10 SF F (      LOAD MARKERS Command ........................................... 1)S GR
+GS 80 692 moveto /Courier FF 10 SF F (      USE Command .................................................... 1)S GR
+GS 80 682 moveto /Courier FF 10 SF F ()S GR
+GS 80 672 moveto /Courier FF 10 SF F (  \(2\) GENEHUNTER MAPPING COMMANDS .................................... 3)S GR
+GS 80 662 moveto /Courier FF 10 SF F (      SCAN PEDIGREES Command ......................................... 3)S GR
+GS 80 652 moveto /Courier FF 10 SF F (      TOTAL STAT Command ............................................. 4)S GR
+GS 80 642 moveto /Courier FF 10 SF F (      SINGLE POINT Command ........................................... 4)S GR
+GS 80 632 moveto /Courier FF 10 SF F (      COUNT RECS Command ............................................. 4)S GR
+GS 80 622 moveto /Courier FF 10 SF F (      HAPLOTYPE Command .............................................. 5)S GR
+GS 80 612 moveto /Courier FF 10 SF F (      DISCARD Command ................................................ 6)S GR
+GS 80 602 moveto /Courier FF 10 SF F (      MAX BITS Command ............................................... 6)S GR
+GS 80 592 moveto /Courier FF 10 SF F (      SKIP LARGE Command ............................................. 6)S GR
+GS 80 582 moveto /Courier FF 10 SF F (      ANALYSIS Command ............................................... 7)S GR
+GS 80 572 moveto /Courier FF 10 SF F (      SCORE Command .................................................. 7)S GR
+GS 80 562 moveto /Courier FF 10 SF F (      POSTSCRIPT OUTPUT Command ...................................... 8)S GR
+GS 80 552 moveto /Courier FF 10 SF F (      LETTERS Command ................................................ 8)S GR
+GS 80 542 moveto /Courier FF 10 SF F (      DRAWING SCALE Command .......................................... 8)S GR
+GS 80 532 moveto /Courier FF 10 SF F (      OFF END Command ................................................ 8)S GR
+GS 80 522 moveto /Courier FF 10 SF F (      INCREMENT Command .............................................. 9)S GR
+GS 80 512 moveto /Courier FF 10 SF F (      MAP FUNCTION Command ........................................... 9)S GR
+GS 80 502 moveto /Courier FF 10 SF F (      UNITS Command .................................................. 9)S GR
+GS 80 492 moveto /Courier FF 10 SF F (      DISPLAY SCORES Command ......................................... 10)S GR
+GS 80 482 moveto /Courier FF 10 SF F (      COMPUTE SHARING Command ........................................ 10)S GR
+GS 80 472 moveto /Courier FF 10 SF F (      DUMP REQUIREMENTS Command ...................................... 10)S GR
+GS 80 462 moveto /Courier FF 10 SF F (      HAPLOTYPE METHOD Command ....................................... 10)S GR
+GS 80 452 moveto /Courier FF 10 SF F ()S GR
+GS 80 442 moveto /Courier FF 10 SF F (  \(3\) SIBS QUALITATIVE TRAIT MAPPING COMMANDS ........................ 12)S GR
+GS 80 432 moveto /Courier FF 10 SF F (      ESTIMATE Command ............................................... 12)S GR
+GS 80 422 moveto /Courier FF 10 SF F (      EXCLUDE Command ................................................ 12)S GR
+GS 80 412 moveto /Courier FF 10 SF F ()S GR
+GS 80 402 moveto /Courier FF 10 SF F (  \(4\) SIBS QUANTITATIVE TRAIT LOCI \(QTL\) MAPPING COMMANDS ............ 14)S GR
+GS 80 392 moveto /Courier FF 10 SF F (      HASEMAN ELSTON Command ......................................... 14)S GR
+GS 80 382 moveto /Courier FF 10 SF F (      ML VARIANCE Command ............................................ 14)S GR
+GS 80 372 moveto /Courier FF 10 SF F (      NO DOM VAR Command ............................................. 15)S GR
+GS 80 362 moveto /Courier FF 10 SF F (      NONPARAMETRIC Command .......................................... 15)S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (  \(5\) OTHER SIBS COMMANDS  ........................................... 16)S GR
+GS 80 332 moveto /Courier FF 10 SF F (      PAIRS USED Command ............................................. 16)S GR
+GS 80 322 moveto /Courier FF 10 SF F (      DUMP IBD Command ............................................... 16)S GR
+GS 80 312 moveto /Courier FF 10 SF F ()S GR
+GS 80 302 moveto /Courier FF 10 SF F (  \(6\) VARIANCE COMPONENTS ............................................ 18)S GR
+GS 80 292 moveto /Courier FF 10 SF F (      VARIANCE COMPONENTS Command .................................... 18)S GR
+GS 80 282 moveto /Courier FF 10 SF F (      SET STARTING VALUES Command .................................... 19)S GR
+GS 80 272 moveto /Courier FF 10 SF F (      MEANS BY SEX Command ........................................... 19)S GR
+GS 80 262 moveto /Courier FF 10 SF F ()S GR
+GS 80 252 moveto /Courier FF 10 SF F (  \(7\) TDT COMMANDS ................................................... 20)S GR
+GS 80 242 moveto /Courier FF 10 SF F (      TDT Command .................................................... 20)S GR
+GS 80 232 moveto /Courier FF 10 SF F (      TDT2 Command ................................................... 20)S GR
+GS 80 222 moveto /Courier FF 10 SF F (      TDT3 Command ................................................... 21)S GR
+GS 80 212 moveto /Courier FF 10 SF F (      TDT4 Command ................................................... 21)S GR
+GS 80 202 moveto /Courier FF 10 SF F (      PERM1 Command .................................................. 21)S GR
+GS 80 192 moveto /Courier FF 10 SF F (      PERM2 Command .................................................. 22)S GR
+GS 80 182 moveto /Courier FF 10 SF F (      DHSKIP Command ................................................. 22)S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F (  \(8\) ADDITIONAL COMMANDS  ........................................... 23)S GR
+GS 80 152 moveto /Courier FF 10 SF F (      HELP Command ................................................... 23)S GR
+GS 80 142 moveto /Courier FF 10 SF F (      PHOTO Command .................................................. 23)S GR
+GS 80 132 moveto /Courier FF 10 SF F (      RUN Command .................................................... 23)S GR
+GS 80 122 moveto /Courier FF 10 SF F (      SYSTEM Command ................................................. 24)S GR
+GS 80 112 moveto /Courier FF 10 SF F (      CHANGE DIRECTORY Command ....................................... 24)S GR
+GS 80 102 moveto /Courier FF 10 SF F (      TIME Command ................................................... 24)S GR
+GS 80 92 moveto /Courier FF 10 SF F (      QUIT Command ................................................... 24)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                       Command Reference                    Page i
+)S GR
+GM showpage
+%%Page: ? 26
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier-Bold FF 10 SF F (GENEHUNTER 1.0 QUICK REFERENCE:)S GR
+GS 80 732 moveto /Courier FF 10 SF F ()S GR
+GS 80 722 moveto /Courier FF 10 SF F ()S GR
+GS 80 712 moveto /Courier FF 10 SF F (\(1\) DATA PREPARATION COMMANDS )S GR
+GS 80 702 moveto /Courier FF 10 SF F (load markers..............Load marker-locus data)S GR
+GS 80 692 moveto /Courier FF 10 SF F (use.......................Select the current map for analysis)S GR
+GS 80 682 moveto /Courier FF 10 SF F ()S GR
+GS 80 672 moveto /Courier FF 10 SF F (\(2\) GENEHUNTER MAPPING COMMANDS )S GR
+GS 80 662 moveto /Courier FF 10 SF F (scan pedigrees............Analyze pedigree data)S GR
+GS 80 652 moveto /Courier FF 10 SF F (total stat................Show total scores from a scan of multiple pedigrees)S GR
+GS 80 642 moveto /Courier FF 10 SF F (single point..............activate/deactive single-point analysis)S GR
+GS 80 632 moveto /Courier FF 10 SF F (count recs................turn recombination counting on)S GR
+GS 80 622 moveto /Courier FF 10 SF F (haplotype.................determine likely haplotypes for individuals)S GR
+GS 80 612 moveto /Courier FF 10 SF F (discard...................eliminate less informative individuals)S GR
+GS 80 602 moveto /Courier FF 10 SF F (max bits..................determine how large a pedigree may be analyzed)S GR
+GS 80 592 moveto /Courier FF 10 SF F (skip large................determine how large pedigrees are dealt with)S GR
+GS 80 582 moveto /Courier FF 10 SF F (analysis..................select what type of linkage analysis to perform)S GR
+GS 80 572 moveto /Courier FF 10 SF F (score.....................select NPL scoring function)S GR
+GS 80 562 moveto /Courier FF 10 SF F (postscript output.........activate Postscript graphing capability)S GR
+GS 80 552 moveto /Courier FF 10 SF F (letters...................controls allele display in Postscript output)S GR
+GS 80 542 moveto /Courier FF 10 SF F (drawing scale.............set scale of Postscript 'total' drawings)S GR
+GS 80 532 moveto /Courier FF 10 SF F (off end...................Select how far to compute scores beyond ends of map)S GR
+GS 80 522 moveto /Courier FF 10 SF F (increment.................Choose the scan step size)S GR
+GS 80 512 moveto /Courier FF 10 SF F (map function..............Choose a cM <-> rec-frac conversion function)S GR
+GS 80 502 moveto /Courier FF 10 SF F (units.....................Choose whether scan output is in cM or rec-frac)S GR
+GS 80 492 moveto /Courier FF 10 SF F (display scores............activate screen display of scores and haplotypes)S GR
+GS 80 482 moveto /Courier FF 10 SF F (compute sharing...........turn IBD matrix storage on/off)S GR
+GS 80 472 moveto /Courier FF 10 SF F (dump requirements.........estimate memory requirements instead of scanning the)S GR
+GS 80 462 moveto /Courier FF 10 SF F (haplotype method..........choose algorithm used for haplotyping)S GR
+GS 80 452 moveto /Courier FF 10 SF F ()S GR
+GS 80 442 moveto /Courier FF 10 SF F (\(3\) SIBS QUALITATIVE TRAIT MAPPING COMMANDS )S GR
+GS 80 432 moveto /Courier FF 10 SF F (estimate..................maximum likelihood estimate of IBD sharing)S GR
+GS 80 422 moveto /Courier FF 10 SF F (exclude...................exclusion mapping )S GR
+GS 80 412 moveto /Courier FF 10 SF F ()S GR
+GS 80 402 moveto /Courier FF 10 SF F (\(4\) SIBS QUANTITATIVE TRAIT LOCI \(QTL\) MAPPING COMMANDS )S GR
+GS 80 392 moveto /Courier FF 10 SF F (haseman elston............traditional & EM Haseman-Elston analysis)S GR
+GS 80 382 moveto /Courier FF 10 SF F (ml variance...............maximum likelihood QTL variance estimation)S GR
+GS 80 372 moveto /Courier FF 10 SF F (no dom var................maxlike QTL variance est. under no-dominance assmp.)S GR
+GS 80 362 moveto /Courier FF 10 SF F (nonparametric.............non-parametric QTL analysis)S GR
+GS 80 352 moveto /Courier FF 10 SF F ()S GR
+GS 80 342 moveto /Courier FF 10 SF F (\(5\) OTHER SIBS COMMANDS  )S GR
+GS 80 332 moveto /Courier FF 10 SF F (pairs used................select what pair combinations will be used)S GR
+GS 80 322 moveto /Courier FF 10 SF F (dump ibd..................dump the ibd distribution to a text file)S GR
+GS 80 312 moveto /Courier FF 10 SF F ()S GR
+GS 80 302 moveto /Courier FF 10 SF F (\(6\) VARIANCE COMPONENTS )S GR
+GS 80 292 moveto /Courier FF 10 SF F (variance components.......run variance components analysis)S GR
+GS 80 282 moveto /Courier FF 10 SF F (set starting values.......choose method for initial estimates of parameters)S GR
+GS 80 272 moveto /Courier FF 10 SF F (means by sex..............choose whether to estimate means by sex)S GR
+GS 80 262 moveto /Courier FF 10 SF F ()S GR
+GS 80 252 moveto /Courier FF 10 SF F (\(7\) TDT COMMANDS )S GR
+GS 80 242 moveto /Courier FF 10 SF F (tdt.......................standard single locus TDT)S GR
+GS 80 232 moveto /Courier FF 10 SF F (tdt2......................two locus TDT)S GR
+GS 80 222 moveto /Courier FF 10 SF F (tdt3......................three locus TDT)S GR
+GS 80 212 moveto /Courier FF 10 SF F (tdt4......................four locus TDT)S GR
+GS 80 202 moveto /Courier FF 10 SF F (perm1.....................permutation test for determining TDT significance)S GR
+GS 80 192 moveto /Courier FF 10 SF F (perm2.....................permutation test for determining TDT significance)S GR
+GS 80 182 moveto /Courier FF 10 SF F (dhskip....................treatment of cases in which parents are identically )S GR
+GS 80 172 moveto /Courier FF 10 SF F ()S GR
+GS 80 162 moveto /Courier FF 10 SF F (\(8\) ADDITIONAL COMMANDS  )S GR
+GS 80 152 moveto /Courier FF 10 SF F (help......................GENEHUNTER on-line help facility)S GR
+GS 80 142 moveto /Courier FF 10 SF F (photo.....................record the output of a session in a file)S GR
+GS 80 132 moveto /Courier FF 10 SF F (run.......................instruct GENEHUNTER to take input from a file)S GR
+GS 80 122 moveto /Courier FF 10 SF F (system....................execute a command under the operating system)S GR
+GS 80 112 moveto /Courier FF 10 SF F (change directory..........change the current directory)S GR
+GS 80 102 moveto /Courier FF 10 SF F (time......................display the current time)S GR
+GS 80 92 moveto /Courier FF 10 SF F (quit......................exit session)S GR
+GS 80 82 moveto /Courier FF 10 SF F ()S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                         Quick Reference                    Page ii
+)S GR
+GM showpage
+%%Page: ? 27
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F ()S GR
+GS 80 732 moveto /Courier FF 10 SF F (* = reference information only - not a command)S GR
+GS 80 50 moveto /Courier FF 9 SF F (GENEHUNTER 1.0                         Quick Reference                    Page iii
+)S GR
+GM showpage
+%%Page: ? 28
+%%BeginPageSetup
+LM
+%%EndPageSetup
+GS 80 742 moveto /Courier FF 10 SF F ()S GR
+GM showpage
+%%Trailer
+grestore
+end % Map_Painter_prolog
+%%EOF
